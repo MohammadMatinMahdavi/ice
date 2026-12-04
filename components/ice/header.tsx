@@ -47,9 +47,9 @@ export function Header({ onReveal }: HeaderProps) {
     <header className="site-header">
       <div className="container">
         <div className="nav-shell">
-          <a href="#home" className="brand-lockup" aria-label="ICE Creative Studio">
+          <a href="#home" className="brand-lockup" aria-label="Plixo Creative Studio">
             <span className="brand-symbol">✳</span>
-            <span>ICE<small>CREATIVE STUDIO</small></span>
+            <span >PLIXO<small>CREATIVE STUDIO</small></span>
           </a>
 
           <nav className="desktop-nav" aria-label="منوی اصلی">
@@ -69,7 +69,7 @@ export function Header({ onReveal }: HeaderProps) {
               {desktopMegaOpen && (
                 <div className="services-mega">
                   <aside className="services-mega-feature">
-                    <span className="services-feature-tag"><Sparkles size={13} /> ICE / SERVICES</span>
+                    <span className="services-feature-tag"><Sparkles size={13} /> PLIXO / SERVICES</span>
                     <div className="services-feature-icon"><Bot size={27} /></div>
                     <h3>خدمات هوشمند، خلاق و اختصاصی</h3>
                     <p>از ایده‌پردازی و طراحی تا توسعه، تولید محتوا و اتوماسیون؛ همه‌چیز برای رشد کسب‌وکار در یک مسیر.</p>
