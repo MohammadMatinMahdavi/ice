@@ -49,7 +49,7 @@ export function Header({ onReveal }: HeaderProps) {
         <div className="nav-shell">
           <a href="#home" className="brand-lockup" aria-label="Plixo Creative Studio">
             <span className="brand-symbol">✳</span>
-            <span >PLIXO<small>CREATIVE STUDIO</small></span>
+            <span>PLIXO<small>CREATIVE STUDIO</small></span>
           </a>
 
           <nav className="desktop-nav" aria-label="منوی اصلی">
