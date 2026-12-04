@@ -5,7 +5,7 @@ import { ArrowDownLeft, MessageCircle } from "lucide-react";
 
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
 const whatsappHref = whatsappNumber
-  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("سلام ICE، می‌خواهم درباره شروع یک پروژه مشاوره بگیرم.")}`
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("سلام Plixo، می‌خواهم درباره شروع یک پروژه مشاوره بگیرم.")}`
   : "https://wa.me/";
 
 function WhatsAppMark() {
@@ -21,13 +21,13 @@ export function Hero() {
     {!reduced && <div className="hm-hero-grid" aria-hidden="true"><i /><i /><i /><i /><i /></div>}
     <div className="container hm-hero-inner">
       <motion.div className="hm-hero-copy hm-hero-copy-centered" initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75, ease: [.22, 1, .36, 1] }}>
-        <span className="eyebrow"><span className="eyebrow-mark" /> ICE CREATIVE STUDIO · AI POWERED</span>
+        <span className="eyebrow"><span className="eyebrow-mark" /> PLIXO CREATIVE STUDIO · AI POWERED</span>
         <h1>ایده‌های بزرگ،<br /><span className="gradient-type">تجربه‌های ماندگار.</span></h1>
         <p className="hm-hero-subtitle">از تصویر و ویدیو تا برندینگ و سیستم‌های هوشمند؛ برای رشد کسب‌وکارت، راه‌حل خلاق می‌سازیم.</p>
         <div className="hm-hero-capabilities"><span>VISUALS</span><i /> <span>VIDEO</span><i /> <span>BRANDING</span><i /> <span>AI SYSTEMS</span></div>
         <a className="hm-whatsapp-cta" href={whatsappHref} target="_blank" rel="noreferrer">
           <span className="hm-whatsapp-icon"><WhatsAppMark /></span>
-          <span className="hm-whatsapp-copy"><small>LET’S TALK ON WHATSAPP</small><b>شروع گفت‌وگو با ICE</b></span>
+          <span className="hm-whatsapp-copy"><small>LET’S TALK ON WHATSAPP</small><b>شروع گفت‌وگو با Plixo</b></span>
           <span className="hm-whatsapp-arrow"><MessageCircle size={20} /></span>
         </a>
         <span className="hm-hero-microcopy">یک پیام کوتاه کافی است؛ باقی مسیر را با هم پیدا می‌کنیم.</span>
@@ -35,7 +35,7 @@ export function Hero() {
     </div>
     <div className="container hm-hero-bottom">
       <span><i /> OPEN FOR SELECT PROJECTS</span>
-      <a href="#services">کشف دنیای ICE <ArrowDownLeft size={14} /></a>
+      <a href="#services">کشف دنیای Plixo <ArrowDownLeft size={14} /></a>
       <span>CREATIVE × AI × DIGITAL</span>
     </div>
   </section>;
