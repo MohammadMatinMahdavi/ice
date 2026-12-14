@@ -9,8 +9,8 @@ export type Service = {
   description: string;
   image: string;
   imageAlt: string;
-  benefits: string[];
-  deliverables: string[];
+  benefits: readonly string[];
+  deliverables: readonly string[];
 };
 
 export const serviceGroups = [
