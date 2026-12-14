@@ -4,7 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { serviceGroups } from "@/lib/services";
-import { ArrowUpLeft, Menu, X, Sparkles, ChevronDown } from "lucide-react";
+import { ArrowUpLeft, Menu, X, Sparkles, ChevronDown, Bot } from "lucide-react";
 
 type HeaderProps = { onReveal: () => void };
 
@@ -29,22 +29,17 @@ export function Header({ onReveal }: HeaderProps) {
     }, 180);
   };
 
-  const target = (service: string) =>
-    /AI|هوشمند|چت‌بات|اتوماسیون|ربات|CRM|n8n/.test(service)
-      ? "#ai-services"
-      : "#creative-services";
-
   return (
     <header className="site-header">
       <div className="container">
         <div className="nav-shell">
-          <a href="#home" className="brand-lockup" aria-label="Plixo Creative Studio">
+          <a href="/#home" className="brand-lockup" aria-label="Plixo Creative Studio">
             <span className="brand-symbol">✳</span>
             <span>PLIXO<small>CREATIVE STUDIO</small></span>
           </a>
 
           <nav className="desktop-nav" aria-label="منوی اصلی">
-            <a href="#home">خانه</a>
+            <a href="/#home">خانه</a>
             <div className={"nav-services-wrap" + (desktopMegaOpen ? " is-open" : "")}>
               <button
                 type="button"
@@ -64,7 +59,7 @@ export function Header({ onReveal }: HeaderProps) {
                     <div className="services-feature-icon"><Bot size={27} /></div>
                     <h3>خدمات هوشمند، خلاق و اختصاصی</h3>
                     <p>از ایده‌پردازی و طراحی تا توسعه، تولید محتوا و اتوماسیون؛ همه‌چیز برای رشد کسب‌وکار در یک مسیر.</p>
-                    <a href="#contact" onClick={() => setDesktopMegaOpen(false)}>
+                    <a href="/#contact" onClick={() => setDesktopMegaOpen(false)}>
                       درخواست مشاوره <ArrowUpLeft size={16} />
                     </a>
                     <small>مشاوره اولیه · متناسب با نیاز شما</small>
@@ -92,12 +87,12 @@ export function Header({ onReveal }: HeaderProps) {
                 </div>
               )}
             </div>
-            <a href="#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
-            <a href="#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
-            <a href="#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
+            <a href="/#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
+            <a href="/#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
+            <a href="/#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
           </nav>
 
-          <a href="#contact" className="button button-primary nav-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
+          <a href="/#contact" className="button button-primary nav-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
             شروع پروژه <ArrowUpLeft size={16} />
           </a>
 
@@ -114,7 +109,7 @@ export function Header({ onReveal }: HeaderProps) {
 
         {mobileOpen && (
           <nav className="mobile-nav" aria-label="منوی موبایل">
-            <a href="#home" onClick={() => setMobileOpen(false)}>خانه</a>
+            <a href="/#home" onClick={() => setMobileOpen(false)}>خانه</a>
             <button
               className="mobile-services-trigger"
               type="button"
@@ -141,10 +136,10 @@ export function Header({ onReveal }: HeaderProps) {
                 })}
               </div>
             )}
-            <a href="#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
-            <a href="#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
-            <a href="#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
-            <a href="#contact" className="mobile-project-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
+            <a href="/#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
+            <a href="/#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
+            <a href="/#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
+            <a href="/#contact" className="mobile-project-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
               شروع پروژه <ArrowUpLeft size={16} />
             </a>
           </nav>
