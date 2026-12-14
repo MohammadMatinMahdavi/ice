@@ -1,15 +1,16 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownLeft, MessageCircle } from "lucide-react";
+import { ArrowDownLeft, ArrowUpLeft } from "lucide-react";
 
-const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-const whatsappHref = whatsappNumber
-  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("سلام Plixo، می‌خواهم درباره شروع یک پروژه مشاوره بگیرم.")}`
-  : "https://wa.me/";
+const channels = [
+  { name: "ایتا", label: "EITAA", href: "https://eitaa.com/plixo_ir", tone: "eitaa" },
+  { name: "تلگرام", label: "TELEGRAM", href: "https://t.me/plixo_ir", tone: "telegram" },
+];
 
-function WhatsAppMark() {
-  return <svg viewBox="0 0 32 32" aria-hidden="true" className="whatsapp-mark"><path fill="currentColor" d="M16.02 3.2A12.66 12.66 0 0 0 5.1 22.25L3.35 28.7l6.6-1.72A12.7 12.7 0 1 0 16.02 3.2Zm0 23.2a10.5 10.5 0 0 1-5.35-1.47l-.38-.22-3.92 1.02 1.05-3.82-.25-.4a10.55 10.55 0 1 1 8.85 4.89Zm5.8-7.9c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.52-.16-.74.16-.22.33-.84 1.05-1.03 1.27-.19.22-.38.24-.7.08-.33-.16-1.38-.51-2.63-1.62-.97-.86-1.63-1.92-1.82-2.25-.19-.32-.02-.5.14-.66.14-.14.32-.38.49-.57.16-.19.22-.33.32-.55.11-.22.06-.41-.02-.57-.08-.16-.74-1.78-1.02-2.43-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.1-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.22 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg>;
+function ChannelLogo({ tone }: { tone: string }) {
+  if (tone === "telegram") return <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="currentColor" opacity=".16"/><path d="M36.8 13.2 31.7 36c-.4 1.6-1.4 2-2.8 1.2l-7.7-5.7-3.7 3.6c-.4.4-.8.8-1.6.8l.6-7.9 14.4-13c.6-.6-.1-.9-.9-.4L12.2 26.1l-7.6-2.4c-1.7-.5-1.7-1.7.4-2.5l29.6-11.4c1.4-.5 2.6.3 2.2 3.4Z" fill="currentColor"/></svg>;
+  return <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="13" fill="currentColor" opacity=".17"/><path d="M14 15h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H23l-7 4v-4h-2a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/><path d="M17 23h14M17 28h9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>;
 }
 
 export function Hero() {
@@ -25,12 +26,14 @@ export function Hero() {
         <h1>ایده‌های بزرگ،<br /><span className="gradient-type">تجربه‌های ماندگار.</span></h1>
         <p className="hm-hero-subtitle">از تصویر و ویدیو تا برندینگ و سیستم‌های هوشمند؛ برای رشد کسب‌وکارت، راه‌حل خلاق می‌سازیم.</p>
         <div className="hm-hero-capabilities"><span>VISUALS</span><i /> <span>VIDEO</span><i /> <span>BRANDING</span><i /> <span>AI SYSTEMS</span></div>
-        <a className="hm-whatsapp-cta" href={whatsappHref} target="_blank" rel="noreferrer">
-          <span className="hm-whatsapp-icon"><WhatsAppMark /></span>
-          <span className="hm-whatsapp-copy"><small>LET’S TALK ON WHATSAPP</small><b>شروع گفت‌وگو با Plixo</b></span>
-          <span className="hm-whatsapp-arrow"><MessageCircle size={20} /></span>
-        </a>
-        <span className="hm-hero-microcopy">یک پیام کوتاه کافی است؛ باقی مسیر را با هم پیدا می‌کنیم.</span>
+        <div className="hm-social-primary" aria-label="ارتباط با Plixo">
+          {channels.map((channel) => <a className={"hm-social-primary-card " + channel.tone} href={channel.href} target="_blank" rel="noreferrer" key={channel.tone}>
+            <span className="hm-social-primary-logo"><ChannelLogo tone={channel.tone} /></span>
+            <span className="hm-social-primary-copy"><small>{channel.label} · PLIXO_IR</small><b>گفت‌وگو در {channel.name}</b></span>
+            <ArrowUpLeft className="hm-social-primary-arrow" size={20} />
+          </a>)}
+        </div>
+        <span className="hm-hero-microcopy">در پیام‌رسان دلخواهت به ما پیام بده؛ پاسخ‌گوی تو هستیم.</span>
       </motion.div>
     </div>
     <div className="container hm-hero-bottom">
