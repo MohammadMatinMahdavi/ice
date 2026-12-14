@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { ArrowUpLeft, MoveUpRight, Check, Package, Video, Aperture, Bot, Globe, Workflow, Palette, Clapperboard, Megaphone, ShoppingBag, MessageCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -67,7 +68,7 @@ const faqs = [
 const fade = { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .55 } };
 
 export function Portfolio() {
-  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{portfolio.map((item, i) => <motion.a href="/#contact" className="hm-portfolio-item" key={item.title} {...fade} transition={{ duration: .45, delay: (i % 4) * .05 }}><img src={item.image} alt={item.title} loading="lazy" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></motion.a>)}</div><p className="hm-portfolio-note">برای جایگزینی نمونه‌کارها، تصاویر پوشه public/images/portfolio را با پروژه‌های واقعی Plixo جایگزین کن.</p></div></section>;
+  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{portfolio.map((item, i) => <a href="/#contact" className="hm-portfolio-item" key={item.title}><Image src={item.image} alt={item.title} width={600} height={380} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 25vw" loading="lazy" quality={72} /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>)}</div><p className="hm-portfolio-note">برای جایگزینی نمونه‌کارها، تصاویر پوشه public/images/portfolio را با پروژه‌های واقعی Plixo جایگزین کن.</p></div></section>;
 }
 
 export function AIServiceCards() {
@@ -79,7 +80,7 @@ export function CreativeServices() {
 }
 
 export function Process() {
-  return <section className="hm-section hm-process" id="process"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> HOW IT WORKS</span><h2>سه قدم <span className="gradient-type">ساده.</span></h2></div></div><div className="hm-steps">{steps.map(([number, title, desc, image]) => <motion.article className="hm-step hm-step-image" key={number} {...fade}><img className="hm-step-image-bg" src={image} alt="" loading="lazy" /><span className="hm-step-number">{number}</span><div className="hm-step-copy"><h3>{title}</h3><p>{desc}</p></div><i><Check size={16} /></i></motion.article>)}</div></div></section>;
+  return <section className="hm-section hm-process" id="process"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> HOW IT WORKS</span><h2>سه قدم <span className="gradient-type">ساده.</span></h2></div></div><div className="hm-steps">{steps.map(([number, title, desc, image]) => <article className="hm-step hm-step-image" key={number}><Image className="hm-step-image-bg" src={image} alt="" fill sizes="(max-width: 680px) 100vw, 33vw" loading="lazy" quality={72} /><span className="hm-step-number">{number}</span><div className="hm-step-copy"><h3>{title}</h3><p>{desc}</p></div><i><Check size={16} /></i></article>)}</div></div></section>;
 }
 
 export function FAQ() {
