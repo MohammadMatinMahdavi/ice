@@ -1056,3 +1056,22 @@ body:after{position:absolute!important;opacity:.12!important}
 @media(prefers-reduced-motion:reduce){
   body:before{animation:none!important}
 }
+
+
+/* Carry the hero's signature lighting into the remaining homepage anchors */
+.hm-portfolio,.hm-faq,.hm-product-promo,.hm-final-cta,.hm-social-presence,.hm-footer{
+  background-color:transparent!important;
+  background-image:
+    radial-gradient(ellipse 52% 72% at 8% 18%,rgba(73,196,255,.105),transparent 72%),
+    radial-gradient(ellipse 48% 68% at 92% 78%,rgba(139,101,255,.12),transparent 74%),
+    radial-gradient(ellipse 34% 48% at 52% 45%,rgba(205,220,255,.035),transparent 78%),
+    linear-gradient(118deg,rgba(8,10,17,.12),rgba(22,24,37,.22) 50%,rgba(8,10,17,.12))!important;
+}
+.hm-portfolio:before,.hm-faq:before,.hm-product-promo:before,
+.hm-final-cta:before,.hm-social-presence:before{
+  filter:none!important;opacity:.62!important;
+}
+.hm-portfolio:after,.hm-faq:after,.hm-final-cta:after,.hm-social-presence:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(101,188,255,.055),transparent 65%);
+}
