@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownLeft, ArrowUpLeft } from "lucide-react";
+import { ArrowDownLeft, MessageCircle } from "lucide-react";
 
 const channels = [
   { name: "ایتا", label: "EITAA", href: "https://eitaa.com/plixo_ir", tone: "eitaa" },
@@ -29,8 +29,8 @@ export function Hero() {
         <div className="hm-social-primary" aria-label="ارتباط با Plixo">
           {channels.map((channel) => <a className={"hm-social-primary-card " + channel.tone} href={channel.href} target="_blank" rel="noreferrer" key={channel.tone}>
             <span className="hm-social-primary-logo"><ChannelLogo tone={channel.tone} /></span>
-            <span className="hm-social-primary-copy"><small>{channel.label} · PLIXO_IR</small><b>گفت‌وگو در {channel.name}</b></span>
-            <ArrowUpLeft className="hm-social-primary-arrow" size={20} />
+            <span className="hm-social-primary-copy"><b>گفت‌وگو در {channel.name}</b><small dir="ltr">@plixo.ir</small></span>
+            <MessageCircle className="hm-social-primary-arrow" size={20} />
           </a>)}
         </div>
         <span className="hm-hero-microcopy">در پیام‌رسان دلخواهت به ما پیام بده؛ پاسخ‌گوی تو هستیم.</span>
