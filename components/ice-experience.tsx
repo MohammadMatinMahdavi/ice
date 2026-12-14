@@ -45,7 +45,7 @@ export default function IceExperience() {
             <Process />
             <FAQ />
           </>
-        )}nimatePresence>
+        )}
         <ProductPromo />
         <SocialPresence />
         <Contact />
