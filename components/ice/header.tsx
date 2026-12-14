@@ -6,7 +6,7 @@ import Link from "next/link";
 import { serviceGroups } from "@/lib/services";
 import { ArrowUpLeft, Menu, X, Sparkles, ChevronDown, Bot } from "lucide-react";
 
-type HeaderProps = { onReveal: () => void };
+type HeaderProps = { onReveal?: () => void };
 
 const groups = serviceGroups;
 
@@ -23,7 +23,7 @@ export function Header({ onReveal }: HeaderProps) {
       window.location.href = `/${selector}`;
       return;
     }
-    onReveal();
+    onReveal?.();
     window.setTimeout(() => {
       document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 180);
