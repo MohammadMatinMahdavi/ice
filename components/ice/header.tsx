@@ -20,7 +20,7 @@ export function Header({ onReveal }: HeaderProps) {
     setMobileServicesOpen(false);
     setDesktopMegaOpen(false);
     if (window.location.pathname !== "/") {
-      window.location.href = `/${selector}`;
+      window.location.href = `/?section=${encodeURIComponent(selector.replace("#", ""))}${selector}`;
       return;
     }
     onReveal?.();
