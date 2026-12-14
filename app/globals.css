@@ -918,3 +918,92 @@ body:after{
   body:after{background-size:52px 52px;opacity:.14}
 }
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
+
+
+/* PLIXO home signature: bring the mid-page sections back to the hero's electric visual language */
+.hm-ai-services,.hm-creative-services,.hm-process{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse 52% 62% at 12% 18%,rgba(75,197,255,.115),transparent 72%),
+    radial-gradient(ellipse 48% 58% at 88% 78%,rgba(145,102,255,.14),transparent 72%),
+    radial-gradient(ellipse 35% 45% at 52% 48%,rgba(206,220,255,.045),transparent 78%),
+    linear-gradient(118deg,rgba(8,10,17,.18),rgba(22,24,37,.32) 48%,rgba(8,10,17,.2)) !important;
+  border-block:1px solid rgba(164,193,241,.075);
+}
+.hm-ai-services:before,.hm-creative-services:before,.hm-process:before{
+  content:"";position:absolute;z-index:-1;inset:-18% -8%;pointer-events:none;
+  background:
+    radial-gradient(ellipse 28% 42% at 18% 44%,rgba(67,205,255,.15),transparent 76%),
+    radial-gradient(ellipse 32% 48% at 82% 55%,rgba(139,92,246,.16),transparent 76%),
+    linear-gradient(105deg,transparent 15%,rgba(189,211,255,.035) 48%,transparent 78%);
+  filter:blur(16px);opacity:.95;
+}
+.hm-ai-services:after,.hm-creative-services:after,.hm-process:after{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.34;
+  background-image:linear-gradient(rgba(179,204,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(179,204,245,.035) 1px,transparent 1px);
+  background-size:58px 58px;
+  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);
+}
+.hm-ai-services .hm-section-heading,.hm-creative-services .hm-section-heading,.hm-process .hm-section-heading{
+  position:relative;
+}
+.hm-ai-services .hm-section-heading:after,.hm-creative-services .hm-section-heading:after,.hm-process .hm-section-heading:after{
+  content:"";position:absolute;right:0;bottom:-13px;width:clamp(90px,18vw,190px);height:1px;
+  background:linear-gradient(90deg,rgba(74,211,255,.8),rgba(151,111,255,.55),transparent);
+  box-shadow:0 0 13px rgba(80,190,255,.42);
+}
+.hm-ai-services .eyebrow,.hm-creative-services .eyebrow,.hm-process .eyebrow{
+  color:#b9c9e8;text-shadow:0 0 18px rgba(104,177,255,.25);
+}
+.hm-ai-services .eyebrow-mark,.hm-creative-services .eyebrow-mark,.hm-process .eyebrow-mark{
+  box-shadow:0 0 12px rgba(80,210,255,.9),0 0 25px rgba(139,92,246,.55);
+}
+.hm-ai-card,.hm-price-category,.hm-step-image{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(84,202,255,.105),transparent 55%),
+    radial-gradient(ellipse at 100% 100%,rgba(139,92,246,.09),transparent 58%),
+    linear-gradient(145deg,rgba(31,37,54,.88),rgba(12,15,25,.91) 58%,rgba(25,22,40,.88)) !important;
+  border:1px solid rgba(172,199,244,.2) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.09),0 18px 48px rgba(0,0,0,.24),0 0 26px rgba(68,177,255,.055) !important;
+  backdrop-filter:blur(18px);
+}
+.hm-ai-card:before,.hm-price-category:before{
+  content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(111,213,255,.10),transparent 32%,transparent 70%,rgba(155,119,255,.09));
+  opacity:.75;
+}
+.hm-ai-card:hover,.hm-price-category:hover,.hm-step-image:hover{
+  border-color:rgba(105,211,255,.48) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.13),0 22px 58px rgba(0,0,0,.3),0 0 34px rgba(72,190,255,.13),0 0 52px rgba(143,102,255,.09) !important;
+}
+.hm-ai-card-top>span,.hm-price-category-head>span{
+  box-shadow:0 0 22px color-mix(in srgb,var(--accent,var(--violet)),transparent 78%),inset 0 1px rgba(255,255,255,.12);
+}
+.hm-ai-card-top small,.hm-price-category-head small{
+  text-shadow:0 0 14px rgba(114,188,255,.22);
+}
+.hm-price-category-head{border-bottom-color:rgba(164,194,239,.16)}
+.hm-price-category li{border-bottom-color:rgba(164,194,239,.09)}
+.hm-price-category li>a,.hm-category-detail,.hm-learn-link{
+  text-shadow:0 0 16px rgba(141,119,255,.24);
+}
+.hm-budget-callout{
+  border:1px solid rgba(116,193,255,.22);
+  background:
+    radial-gradient(ellipse at 8% 50%,rgba(63,196,255,.12),transparent 55%),
+    linear-gradient(110deg,rgba(29,35,51,.84),rgba(17,19,31,.88) 65%,rgba(34,26,52,.8));
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 15px 40px rgba(0,0,0,.2),0 0 28px rgba(80,175,255,.07);
+}
+.hm-step-image:after{
+  background:
+    linear-gradient(180deg,rgba(4,7,14,.12),rgba(4,7,14,.35) 38%,rgba(4,7,14,.92)),
+    linear-gradient(115deg,rgba(51,184,255,.12),transparent 48%,rgba(143,99,255,.12)) !important;
+}
+.hm-step-image>i{box-shadow:0 0 18px rgba(163,230,53,.2)}
+@media(max-width:680px){
+  .hm-ai-services,.hm-creative-services,.hm-process{background-attachment:scroll}
+  .hm-ai-services:before,.hm-creative-services:before,.hm-process:before{filter:blur(22px);opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){
+  .hm-ai-services:before,.hm-creative-services:before,.hm-process:before{filter:none}
+}
