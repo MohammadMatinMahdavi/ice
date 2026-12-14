@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import { Header } from "@/components/ice/header";
 import { Hero } from "@/components/ice/hero";
 import { ServiceStrip } from "@/components/ice/service-strip";
@@ -34,29 +32,20 @@ export default function IceExperience() {
 
   return (
     <>
-      <SmoothScroll />
       <Header onReveal={revealMore} />
       <main>
         <Hero />
         <ServiceStrip />
         <WhatWeDo onReveal={revealMore} onToggle={toggleMore} expanded={showMore} />
-        <AnimatePresence initial={false}>
-          {showMore && (
-            <motion.div
-              key="expanded-details"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              transition={{ duration: .4 }}
-            >
-              <Portfolio />
-              <AIServiceCards />
-              <CreativeServices />
-              <Process />
-              <FAQ />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {showMore && (
+          <>
+            <Portfolio />
+            <AIServiceCards />
+            <CreativeServices />
+            <Process />
+            <FAQ />
+          </>
+        )}nimatePresence>
         <ProductPromo />
         <SocialPresence />
         <Contact />
