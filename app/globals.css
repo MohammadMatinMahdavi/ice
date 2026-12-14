@@ -703,3 +703,92 @@ body{background:linear-gradient(145deg,#191920 0%,#14141b 48%,#1b1a22 100%);font
  .service-deliverable-row>b{font-size:12px}
  .service-contact-panel>p{font-size:12px}
 }
+
+
+/* Main homepage: brighter graphite gradients and soft ambient lighting */
+.hm-service-strip{
+ background:linear-gradient(110deg,#292a32 0%,#353640 48%,#252630 100%);
+ border-color:rgba(225,226,235,.16);
+ box-shadow:inset 0 1px rgba(255,255,255,.07),0 12px 45px rgba(0,0,0,.12)
+}
+.hm-portfolio{
+ background:radial-gradient(ellipse at 18% 18%,rgba(220,222,232,.12),transparent 38%),
+ radial-gradient(ellipse at 86% 78%,rgba(174,177,194,.10),transparent 42%),
+ linear-gradient(145deg,#292a32 0%,#34353e 48%,#252630 100%)
+}
+.hm-what-we-do{
+ background:radial-gradient(ellipse at 85% 12%,rgba(221,223,233,.13),transparent 36%),
+ radial-gradient(ellipse at 12% 90%,rgba(177,181,198,.09),transparent 40%),
+ linear-gradient(135deg,#30313a,#262730 72%,#30313a)
+}
+.hm-ai-services{
+ background:radial-gradient(ellipse at 12% 18%,rgba(226,228,237,.12),transparent 38%),
+ radial-gradient(ellipse at 90% 82%,rgba(139,92,246,.10),transparent 36%),
+ linear-gradient(145deg,#282932,#353640 52%,#282932)
+}
+.hm-creative-services{
+ background:radial-gradient(ellipse at 88% 18%,rgba(225,227,236,.12),transparent 38%),
+ linear-gradient(125deg,#34353e,#292a33 58%,#30313a)
+}
+.hm-process{
+ background:radial-gradient(ellipse at 15% 50%,rgba(211,214,226,.11),transparent 38%),
+ linear-gradient(135deg,#292a33,#353640 55%,#292a33)
+}
+.hm-faq{
+ background:radial-gradient(ellipse at 80% 10%,rgba(218,220,231,.12),transparent 38%),
+ linear-gradient(145deg,#33343d,#272831 70%,#30313a)
+}
+.hm-product-promo{
+ background:radial-gradient(ellipse at 12% 65%,rgba(219,221,232,.11),transparent 36%),
+ linear-gradient(130deg,#292a33,#363740 52%,#292a33)
+}
+.hm-final-cta{
+ background:radial-gradient(ellipse at 50% 0,rgba(225,227,237,.13),transparent 55%),
+ linear-gradient(180deg,#30313a,#252630)
+}
+.hm-social-presence{
+ background:radial-gradient(ellipse at 14% 20%,rgba(220,222,232,.12),transparent 38%),
+ linear-gradient(135deg,#353640,#292a33 68%,#30313a)
+}
+.hm-footer{
+ background:linear-gradient(145deg,#292a33,#202129 72%,#292a33)
+}
+/* Subtle ambient highlights shared by homepage section surfaces */
+.hm-portfolio,.hm-what-we-do,.hm-ai-services,.hm-creative-services,
+.hm-process,.hm-faq,.hm-product-promo,.hm-final-cta,.hm-social-presence{
+ position:relative;isolation:isolate;overflow:hidden
+}
+.hm-portfolio:before,.hm-what-we-do:before,.hm-ai-services:before,
+.hm-creative-services:before,.hm-process:before,.hm-faq:before,
+.hm-product-promo:before,.hm-final-cta:before,.hm-social-presence:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+ background:linear-gradient(115deg,rgba(255,255,255,.045),transparent 34%,transparent 72%,rgba(255,255,255,.025));
+ opacity:.8
+}
+.hm-category-card,.hm-ai-card,.hm-price-category,.hm-step,.hm-faq-item,
+.hm-product-card,.hm-final-inner{
+ border-color:rgba(231,232,240,.17)
+}
+.hm-category-card,.hm-ai-card,.hm-price-category,.hm-step{
+ box-shadow:inset 0 1px rgba(255,255,255,.045),0 12px 32px rgba(0,0,0,.10)
+}
+/* Service artwork: exact 500x300 desktop canvas, fluid 5:3 on mobile */
+.service-hero-visual{
+ width:min(500px,100%);max-width:500px;justify-self:end
+}
+.service-image-frame{
+ width:100%;height:300px;min-height:0;aspect-ratio:5/3;
+}
+.service-image-frame img{
+ width:100%;height:100%;min-height:0;aspect-ratio:5/3;object-fit:cover
+}
+@media(max-width:900px){
+ .service-hero-visual{width:min(500px,100%);justify-self:center}
+ .service-image-frame{height:auto;min-height:0;aspect-ratio:5/3}
+ .service-image-frame img{height:100%;min-height:0;aspect-ratio:5/3}
+}
+@media(max-width:680px){
+ .service-hero-visual{width:100%;max-width:500px}
+ .service-image-frame{height:auto;min-height:0;aspect-ratio:5/3;border-radius:17px}
+ .service-image-frame img{width:100%;height:100%;min-height:0;aspect-ratio:5/3}
+}
