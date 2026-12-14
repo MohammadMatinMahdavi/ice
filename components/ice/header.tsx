@@ -2,26 +2,13 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ArrowUpLeft,
-  Menu,
-  X,
-  Palette,
-  Clapperboard,
-  Code2,
-  Bot,
-  Sparkles,
-  ChevronDown,
-} from "lucide-react";
+import Link from "next/link";
+import { serviceGroups } from "@/lib/services";
+import { ArrowUpLeft, Menu, X, Sparkles, ChevronDown } from "lucide-react";
 
 type HeaderProps = { onReveal: () => void };
 
-const groups = [
-  { title: "طراحی و هویت بصری", icon: Palette, items: ["طراحی سایت", "طراحی سایت فروشگاهی", "طراحی UI و UX", "لوگو و هویت بصری", "طراحی پست و استوری", "چاپ و بسته‌بندی", "پرزنتیشن شرکتی"] },
-  { title: "توسعه و فناوری", icon: Code2, items: ["برنامه‌نویسی اختصاصی", "توسعه وردپرس", "اپلیکیشن موبایل", "فروشگاه آنلاین", "ربات تلگرام و مینی‌اپ", "CRM اختصاصی", "n8n و Workflow"] },
-  { title: "محتوا، ویدیو و رشد", icon: Clapperboard, items: ["ویدیو تبلیغاتی", "ریلز و ویدیو کوتاه", "موشن گرافیک و CGI", "عکاسی و تولید محتوا", "مدیریت شبکه‌های اجتماعی", "تبلیغات و کمپین دیجیتال", "سئو و استراتژی محتوا", "کپی‌رایتینگ"] },
-  { title: "هوش مصنوعی و اتوماسیون", icon: Bot, items: ["تصاویر محصول با AI", "ویدیو و آواتار هوشمند", "چت‌بات و ایجنت هوشمند", "اتوماسیون هوشمند", "ابزارهای اختصاصی AI", "مشاوره و پیاده‌سازی AI"] },
-];
+const groups = serviceGroups;
 
 export function Header({ onReveal }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -32,6 +19,10 @@ export function Header({ onReveal }: HeaderProps) {
     setMobileOpen(false);
     setMobileServicesOpen(false);
     setDesktopMegaOpen(false);
+    if (window.location.pathname !== "/") {
+      window.location.href = `/${selector}`;
+      return;
+    }
     onReveal();
     window.setTimeout(() => {
       document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -85,12 +76,12 @@ export function Header({ onReveal }: HeaderProps) {
                         <section className="services-mega-group" key={group.title}>
                           <h4><Icon size={17} />{group.title}</h4>
                           <ul>
-                            {group.items.map((service) => (
-                              <li key={service}>
-                                <button type="button" onClick={() => go(target(service))}>
-                                  <span>{service}<small>{group.title}</small></span>
+                            {group.services.map((service) => (
+                              <li key={service.slug}>
+                                <Link href={`/services/${service.slug}`} onClick={() => setDesktopMegaOpen(false)}>
+                                  <span>{service.title}<small>{group.title}</small></span>
                                   <ArrowUpLeft size={14} />
-                                </button>
+                                </Link>
                               </li>
                             ))}
                           </ul>
@@ -140,10 +131,10 @@ export function Header({ onReveal }: HeaderProps) {
                   return (
                     <section key={group.title}>
                       <b><Icon size={15} />{group.title}</b>
-                      {group.items.map((service) => (
-                        <button type="button" key={service} onClick={() => go(target(service))}>
-                          {service}<ArrowUpLeft size={13} />
-                        </button>
+                      {group.services.map((service) => (
+                        <Link href={`/services/${service.slug}`} key={service.slug} onClick={() => { setMobileOpen(false); setMobileServicesOpen(false); }}>
+                          {service.title}<ArrowUpLeft size={13} />
+                        </Link>
                       ))}
                     </section>
                   );
