@@ -84,8 +84,4 @@ export const services: Service[] = serviceGroups.flatMap((group) =>
 export const getServiceBySlug = (slug: string) =>
   services.find((service) => service.slug === slug);
 
-export const getServiceRequestHref = (title: string) =>
-  "mailto:hello@ice.studio?subject=" +
-  encodeURIComponent("درخواست خدمات Plixo: " + title) +
-  "&body=" +
-  encodeURIComponent("سلام، برای " + title + " مشاوره و برآورد قیمت می‌خواهم.");
+export const getServiceRequestHref = (_title: string) => "https://t.me/plixo_ir";
