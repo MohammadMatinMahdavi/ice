@@ -41,7 +41,7 @@ export default async function ServicePage({ params }: PageProps) {
   return (
     <>
       <SmoothScroll />
-      <Header onReveal={() => undefined} />
+      <Header />
       <main className="service-page">
         <section className="service-hero">
           <div className="container service-hero-grid">
