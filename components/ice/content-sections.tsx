@@ -7,36 +7,6 @@ import { ArrowUpLeft, MoveUpRight, Check, Package, Video, Aperture, Bot, Globe, 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const request = (_service: string) => "https://t.me/plixo_ir";
-const portfolio = [
-  { image: "/images/portfolio/service-01.jpg", title: "طراحی سایت", type: "DESIGN / WEB" },
-  { image: "/images/portfolio/service-02.jpg", title: "طراحی سایت فروشگاهی", type: "E-COMMERCE" },
-  { image: "/images/portfolio/service-03.jpg", title: "طراحی UI و UX", type: "UI / UX" },
-  { image: "/images/portfolio/service-04.jpg", title: "لوگو و هویت بصری", type: "BRAND IDENTITY" },
-  { image: "/images/portfolio/service-05.jpg", title: "طراحی پست و استوری", type: "SOCIAL DESIGN" },
-  { image: "/images/portfolio/service-06.jpg", title: "چاپ و بسته‌بندی", type: "PRINT / PACKAGING" },
-  { image: "/images/portfolio/service-07.jpg", title: "پرزنتیشن شرکتی", type: "PRESENTATION" },
-  { image: "/images/portfolio/service-08.jpg", title: "برنامه‌نویسی اختصاصی", type: "CUSTOM DEVELOPMENT" },
-  { image: "/images/portfolio/service-09.jpg", title: "توسعه وردپرس", type: "WORDPRESS" },
-  { image: "/images/portfolio/service-10.jpg", title: "اپلیکیشن موبایل", type: "MOBILE APP" },
-  { image: "/images/portfolio/service-11.jpg", title: "فروشگاه آنلاین", type: "ONLINE STORE" },
-  { image: "/images/portfolio/service-12.jpg", title: "ربات تلگرام و مینی‌اپ", type: "TELEGRAM / MINI APP" },
-  { image: "/images/portfolio/service-13.jpg", title: "CRM اختصاصی", type: "CUSTOM CRM" },
-  { image: "/images/portfolio/service-14.jpg", title: "n8n و Workflow", type: "WORKFLOW AUTOMATION" },
-  { image: "/images/portfolio/service-15.jpg", title: "ویدیو تبلیغاتی", type: "ADVERTISING VIDEO" },
-  { image: "/images/portfolio/service-16.jpg", title: "ریلز و ویدیو کوتاه", type: "SHORT-FORM VIDEO" },
-  { image: "/images/portfolio/service-17.jpg", title: "موشن گرافیک و CGI", type: "MOTION / CGI" },
-  { image: "/images/portfolio/service-18.jpg", title: "عکاسی و تولید محتوا", type: "PHOTO / CONTENT" },
-  { image: "/images/portfolio/service-19.jpg", title: "مدیریت شبکه‌های اجتماعی", type: "SOCIAL MEDIA" },
-  { image: "/images/portfolio/service-20.jpg", title: "تبلیغات و کمپین دیجیتال", type: "DIGITAL CAMPAIGNS" },
-  { image: "/images/portfolio/service-21.jpg", title: "سئو و استراتژی محتوا", type: "SEO / CONTENT STRATEGY" },
-  { image: "/images/portfolio/service-22.jpg", title: "کپی‌رایتینگ", type: "COPYWRITING" },
-  { image: "/images/portfolio/service-23.jpg", title: "تصاویر محصول با AI", type: "AI PRODUCT VISUALS" },
-  { image: "/images/portfolio/service-24.jpg", title: "ویدیو و آواتار هوشمند", type: "AI VIDEO / AVATAR" },
-  { image: "/images/portfolio/service-25.jpg", title: "چت‌بات و ایجنت هوشمند", type: "AI CHATBOTS" },
-  { image: "/images/portfolio/service-26.jpg", title: "اتوماسیون هوشمند", type: "AI AUTOMATION" },
-  { image: "/images/portfolio/service-27.jpg", title: "ابزارهای اختصاصی AI", type: "CUSTOM AI TOOLS" },
-  { image: "/images/portfolio/service-28.jpg", title: "مشاوره و پیاده‌سازی AI", type: "AI CONSULTING" }
-];
 const aiServices = [
   { icon: Package, title: "تصاویر محصول با هوش مصنوعی", desc: "تصاویر حرفه‌ای محصول با کیفیت استودیویی، بدون نیاز به عکاسی سنتی.", price: "استعلام قیمت", tag: "AI VISUALS", tone: "violet" },
   { icon: Video, title: "ویدیو تبلیغاتی و آواتار AI", desc: "ویدیوهای تبلیغاتی و پرزنتورهای هوشمند برای معرفی خدمات و محصولات.", price: "استعلام قیمت", tag: "VIDEO / AVATARS", tone: "pink" },
@@ -69,7 +39,7 @@ const faqs = [
 const fade = { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .55 } };
 
 export function Portfolio() {
-  const [items, setItems] = useState(portfolio);
+  const [items, setItems] = useState<{ image: string; title: string; type: string }[]>([]);
 
   useEffect(() => {
     fetch("/api/homepage-images")
@@ -88,7 +58,7 @@ export function Portfolio() {
       .catch(() => undefined);
   }, []);
 
-  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>)}</div><p className="hm-portfolio-note">نمونه‌کارها از فضای تصاویر Plixo بارگذاری می‌شوند.</p></div></section>;
+  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.length ? items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>) : <p className="hm-portfolio-note">نمونه‌کارها پس از اتصال تصاویر به فضای Plixo نمایش داده می‌شوند.</p>}</div></div></section>;
 }
 
 export function AIServiceCards() {
