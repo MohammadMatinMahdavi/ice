@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Plus, Bot, Clapperboard, Code2, Layers3 } from "lucide-react";
 
 type Props = { onReveal: () => void; onToggle: () => void; expanded: boolean };
 
 const cards = [
   {
+    key: "programming",
     title: "برنامه‌نویسی",
     sub: "IOS · ANDROID · BOTS",
     icon: Code2,
@@ -14,6 +16,7 @@ const cards = [
     href: "#creative-services",
   },
   {
+    key: "ai-content",
     title: "تولید محتوای هوش مصنوعی",
     sub: "ADS · MOTION · CGI",
     icon: Clapperboard,
@@ -22,6 +25,7 @@ const cards = [
     href: "#ai-services",
   },
   {
+    key: "web-development",
     title: "طراحی و توسعه وب",
     sub: "SHOPPING · LANDING · REDESIGN",
     icon: Code2,
@@ -30,6 +34,7 @@ const cards = [
     href: "#creative-services",
   },
   {
+    key: "smart-solutions",
     title: "راهکارهای هوشمند",
     sub: "CHATBOTS · APPS · AUTOMATION",
     icon: Bot,
@@ -40,6 +45,24 @@ const cards = [
 ];
 
 export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
+  const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    fetch("/api/homepage-images")
+      .then((response) => response.ok ? response.json() : [])
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        const next: Record<string, string> = {};
+        for (const row of rows) {
+          if (row.section === "service" && row.key && row.image_url) {
+            next[row.key] = row.image_url;
+          }
+        }
+        if (Object.keys(next).length) setImageUrls(next);
+      })
+      .catch(() => undefined);
+  }, []);
+
   const revealAndGo = (href: string) => {
     onReveal();
     window.setTimeout(
@@ -84,7 +107,7 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
             >
               <img
                 className="hm-category-card-image"
-                src={card.image}
+                src={imageUrls[card.key] ?? card.image}
                 alt=""
                 loading="lazy"
               />
