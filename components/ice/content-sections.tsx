@@ -38,27 +38,60 @@ const faqs = [
 ];
 const fade = { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .55 } };
 
+const portfolioCatalog = [
+  { key: "service-01", title: "طراحی سایت", type: "DESIGN / WEB" },
+  { key: "service-02", title: "طراحی سایت فروشگاهی", type: "E-COMMERCE" },
+  { key: "service-03", title: "طراحی UI و UX", type: "UI / UX" },
+  { key: "service-04", title: "لوگو و هویت بصری", type: "BRAND IDENTITY" },
+  { key: "service-05", title: "طراحی پست و استوری", type: "SOCIAL DESIGN" },
+  { key: "service-06", title: "چاپ و بسته‌بندی", type: "PRINT / PACKAGING" },
+  { key: "service-07", title: "پرزنتیشن شرکتی", type: "PRESENTATION" },
+  { key: "service-08", title: "برنامه‌نویسی اختصاصی", type: "CUSTOM DEVELOPMENT" },
+  { key: "service-09", title: "توسعه وردپرس", type: "WORDPRESS" },
+  { key: "service-10", title: "اپلیکیشن موبایل", type: "MOBILE APP" },
+  { key: "service-11", title: "فروشگاه آنلاین", type: "ONLINE STORE" },
+  { key: "service-12", title: "ربات تلگرام و مینی‌اپ", type: "TELEGRAM / MINI APP" },
+  { key: "service-13", title: "CRM اختصاصی", type: "CUSTOM CRM" },
+  { key: "service-14", title: "n8n و Workflow", type: "WORKFLOW AUTOMATION" },
+  { key: "service-15", title: "ویدیو تبلیغاتی", type: "ADVERTISING VIDEO" },
+  { key: "service-16", title: "ریلز و ویدیو کوتاه", type: "SHORT-FORM VIDEO" },
+  { key: "service-17", title: "موشن گرافیک و CGI", type: "MOTION / CGI" },
+  { key: "service-18", title: "عکاسی و تولید محتوا", type: "PHOTO / CONTENT" },
+  { key: "service-19", title: "مدیریت شبکه‌های اجتماعی", type: "SOCIAL MEDIA" },
+  { key: "service-20", title: "تبلیغات و کمپین دیجیتال", type: "DIGITAL CAMPAIGNS" },
+  { key: "service-21", title: "سئو و استراتژی محتوا", type: "SEO / CONTENT STRATEGY" },
+  { key: "service-22", title: "کپی‌رایتینگ", type: "COPYWRITING" },
+  { key: "service-23", title: "تصاویر محصول با AI", type: "AI PRODUCT VISUALS" },
+  { key: "service-24", title: "ویدیو و آواتار هوشمند", type: "AI VIDEO / AVATAR" },
+  { key: "service-25", title: "چت‌بات و ایجنت هوشمند", type: "AI CHATBOTS" },
+  { key: "service-26", title: "اتوماسیون هوشمند", type: "AI AUTOMATION" },
+  { key: "service-27", title: "ابزارهای اختصاصی AI", type: "CUSTOM AI TOOLS" },
+  { key: "service-28", title: "مشاوره و پیاده‌سازی AI", type: "AI CONSULTING" },
+];
+
 export function Portfolio() {
-  const [items, setItems] = useState<{ image: string; title: string; type: string }[]>([]);
+  const [items, setItems] = useState<{ key: string; image: string; title: string; type: string }[]>([]);
 
   useEffect(() => {
     fetch("/api/homepage-images")
       .then((response) => response.ok ? response.json() : [])
       .then((rows) => {
         if (!Array.isArray(rows)) return;
-        const databaseItems = rows
-          .filter((row) => row.section === "portfolio")
-          .map((row) => ({
-            image: row.image_url,
-            title: row.title,
-            type: row.type || "PLIXO PROJECT",
-          }));
-        if (databaseItems.length) setItems(databaseItems);
+        const imageByKey = new Map<string, string>(
+          rows
+            .filter((row) => row.section === "portfolio" && row.key && row.image_url)
+            .map((row) => [row.key, row.image_url]),
+        );
+        const databaseItems = portfolioCatalog.flatMap((project) => {
+          const image = imageByKey.get(project.key);
+          return image ? [{ ...project, image }] : [];
+        });
+        setItems(databaseItems);
       })
       .catch(() => undefined);
   }, []);
 
-  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.length ? items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>) : <p className="hm-portfolio-note">نمونه‌کارها پس از اتصال تصاویر به فضای Plixo نمایش داده می‌شوند.</p>}</div></div></section>;
+  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.length ? items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.key}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>) : <p className="hm-portfolio-note">نمونه‌کارها پس از ثبت تصاویر در فضای Plixo نمایش داده می‌شوند.</p>}</div></div></section>;
 }
 
 export function AIServiceCards() {
