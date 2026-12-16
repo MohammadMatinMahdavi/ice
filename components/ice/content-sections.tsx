@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowUpLeft, MoveUpRight, Check, Package, Video, Aperture, Bot, Globe, Workflow, Palette, Clapperboard, Megaphone, ShoppingBag, MessageCircle } from "lucide-react";
@@ -68,7 +69,26 @@ const faqs = [
 const fade = { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .55 } };
 
 export function Portfolio() {
-  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{portfolio.map((item, i) => <a href="/#contact" className="hm-portfolio-item" key={item.title}><Image src={item.image} alt={item.title} width={600} height={380} sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 25vw" loading="lazy" quality={72} /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>)}</div><p className="hm-portfolio-note">برای جایگزینی نمونه‌کارها، تصاویر پوشه public/images/portfolio را با پروژه‌های واقعی Plixo جایگزین کن.</p></div></section>;
+  const [items, setItems] = useState(portfolio);
+
+  useEffect(() => {
+    fetch("/api/homepage-images")
+      .then((response) => response.ok ? response.json() : [])
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        const databaseItems = rows
+          .filter((row) => row.section === "portfolio")
+          .map((row) => ({
+            image: row.image_url,
+            title: row.title,
+            type: row.type || "PLIXO PROJECT",
+          }));
+        if (databaseItems.length) setItems(databaseItems);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>)}</div><p className="hm-portfolio-note">نمونه‌کارها از فضای تصاویر Plixo بارگذاری می‌شوند.</p></div></section>;
 }
 
 export function AIServiceCards() {
