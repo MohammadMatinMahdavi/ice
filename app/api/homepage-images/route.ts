@@ -61,9 +61,13 @@ export async function GET() {
     return NextResponse.json(images, {
       headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" },
     });
-  } catch {
+  } catch (error) {
+    console.error("Homepage images API failed:", error);
     return NextResponse.json(
-      { error: "Image service is temporarily unavailable." },
+      {
+        error: "Image service is temporarily unavailable.",
+        details: error instanceof Error ? error.message : "Unknown server error",
+      },
       { status: 500 },
     );
   }
