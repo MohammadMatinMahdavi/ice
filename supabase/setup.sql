@@ -37,9 +37,9 @@ for select
 to anon, authenticated
 using (bucket_id = 'plixo-images');
 
--- Four existing service-category images.
--- Upload the files from public/images/services/ into the Storage bucket
--- under the services/ folder, keeping their filenames unchanged.
+-- Four service-category images stored in Supabase Storage.
+-- Upload these files directly to bucket "plixo-images" under the services/ folder:
+-- 01-programming.jpg, 02-ai-content.jpg, 03-web-development.jpg, 04-smart-solutions.jpg.
 
 insert into public.homepage_images
   (key, section, title, type, image_path, alt_text, sort_order)
