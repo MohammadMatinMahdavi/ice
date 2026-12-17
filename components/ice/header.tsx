@@ -2,26 +2,13 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ArrowUpLeft,
-  Menu,
-  X,
-  Palette,
-  Clapperboard,
-  Code2,
-  Bot,
-  Sparkles,
-  ChevronDown,
-} from "lucide-react";
+import Link from "next/link";
+import { serviceGroups } from "@/lib/services";
+import { ArrowUpLeft, Menu, X, Sparkles, ChevronDown, Bot } from "lucide-react";
 
-type HeaderProps = { onReveal: () => void };
+type HeaderProps = { onReveal?: () => void };
 
-const groups = [
-  { title: "طراحی و هویت بصری", icon: Palette, items: ["طراحی سایت", "طراحی سایت فروشگاهی", "طراحی UI و UX", "لوگو و هویت بصری", "طراحی پست و استوری", "چاپ و بسته‌بندی", "پرزنتیشن شرکتی"] },
-  { title: "توسعه و فناوری", icon: Code2, items: ["برنامه‌نویسی اختصاصی", "توسعه وردپرس", "اپلیکیشن موبایل", "فروشگاه آنلاین", "ربات تلگرام و مینی‌اپ", "CRM اختصاصی", "n8n و Workflow"] },
-  { title: "محتوا، ویدیو و رشد", icon: Clapperboard, items: ["ویدیو تبلیغاتی", "ریلز و ویدیو کوتاه", "موشن گرافیک و CGI", "عکاسی و تولید محتوا", "مدیریت شبکه‌های اجتماعی", "تبلیغات و کمپین دیجیتال", "سئو و استراتژی محتوا", "کپی‌رایتینگ"] },
-  { title: "هوش مصنوعی و اتوماسیون", icon: Bot, items: ["تصاویر محصول با AI", "ویدیو و آواتار هوشمند", "چت‌بات و ایجنت هوشمند", "اتوماسیون هوشمند", "ابزارهای اختصاصی AI", "مشاوره و پیاده‌سازی AI"] },
-];
+const groups = serviceGroups;
 
 export function Header({ onReveal }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -32,28 +19,27 @@ export function Header({ onReveal }: HeaderProps) {
     setMobileOpen(false);
     setMobileServicesOpen(false);
     setDesktopMegaOpen(false);
-    onReveal();
+    if (window.location.pathname !== "/") {
+      window.location.href = `/?section=${encodeURIComponent(selector.replace("#", ""))}${selector}`;
+      return;
+    }
+    onReveal?.();
     window.setTimeout(() => {
       document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 180);
   };
 
-  const target = (service: string) =>
-    /AI|هوشمند|چت‌بات|اتوماسیون|ربات|CRM|n8n/.test(service)
-      ? "#ai-services"
-      : "#creative-services";
-
   return (
     <header className="site-header">
       <div className="container">
         <div className="nav-shell">
-          <a href="#home" className="brand-lockup" aria-label="Plixo Creative Studio">
+          <a href="/#home" className="brand-lockup" aria-label="Plixo Creative Studio">
             <span className="brand-symbol">✳</span>
             <span>PLIXO<small>CREATIVE STUDIO</small></span>
           </a>
 
           <nav className="desktop-nav" aria-label="منوی اصلی">
-            <a href="#home">خانه</a>
+            <a href="/#home">خانه</a>
             <div className={"nav-services-wrap" + (desktopMegaOpen ? " is-open" : "")}>
               <button
                 type="button"
@@ -73,7 +59,7 @@ export function Header({ onReveal }: HeaderProps) {
                     <div className="services-feature-icon"><Bot size={27} /></div>
                     <h3>خدمات هوشمند، خلاق و اختصاصی</h3>
                     <p>از ایده‌پردازی و طراحی تا توسعه، تولید محتوا و اتوماسیون؛ همه‌چیز برای رشد کسب‌وکار در یک مسیر.</p>
-                    <a href="#contact" onClick={() => setDesktopMegaOpen(false)}>
+                    <a href="/#contact" onClick={() => setDesktopMegaOpen(false)}>
                       درخواست مشاوره <ArrowUpLeft size={16} />
                     </a>
                     <small>مشاوره اولیه · متناسب با نیاز شما</small>
@@ -85,12 +71,12 @@ export function Header({ onReveal }: HeaderProps) {
                         <section className="services-mega-group" key={group.title}>
                           <h4><Icon size={17} />{group.title}</h4>
                           <ul>
-                            {group.items.map((service) => (
-                              <li key={service}>
-                                <button type="button" onClick={() => go(target(service))}>
-                                  <span>{service}<small>{group.title}</small></span>
+                            {group.services.map((service) => (
+                              <li key={service.slug}>
+                                <Link href={`/services/${service.slug}`} onClick={() => setDesktopMegaOpen(false)}>
+                                  <span>{service.title}<small>{group.title}</small></span>
                                   <ArrowUpLeft size={14} />
-                                </button>
+                                </Link>
                               </li>
                             ))}
                           </ul>
@@ -101,12 +87,12 @@ export function Header({ onReveal }: HeaderProps) {
                 </div>
               )}
             </div>
-            <a href="#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
-            <a href="#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
-            <a href="#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
+            <a href="/#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
+            <a href="/#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
+            <a href="/#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
           </nav>
 
-          <a href="#contact" className="button button-primary nav-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
+          <a href="/#contact" className="button button-primary nav-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
             شروع پروژه <ArrowUpLeft size={16} />
           </a>
 
@@ -123,7 +109,7 @@ export function Header({ onReveal }: HeaderProps) {
 
         {mobileOpen && (
           <nav className="mobile-nav" aria-label="منوی موبایل">
-            <a href="#home" onClick={() => setMobileOpen(false)}>خانه</a>
+            <a href="/#home" onClick={() => setMobileOpen(false)}>خانه</a>
             <button
               className="mobile-services-trigger"
               type="button"
@@ -140,20 +126,20 @@ export function Header({ onReveal }: HeaderProps) {
                   return (
                     <section key={group.title}>
                       <b><Icon size={15} />{group.title}</b>
-                      {group.items.map((service) => (
-                        <button type="button" key={service} onClick={() => go(target(service))}>
-                          {service}<ArrowUpLeft size={13} />
-                        </button>
+                      {group.services.map((service) => (
+                        <Link href={`/services/${service.slug}`} key={service.slug} onClick={() => { setMobileOpen(false); setMobileServicesOpen(false); }}>
+                          {service.title}<ArrowUpLeft size={13} />
+                        </Link>
                       ))}
                     </section>
                   );
                 })}
               </div>
             )}
-            <a href="#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
-            <a href="#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
-            <a href="#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
-            <a href="#contact" className="mobile-project-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
+            <a href="/#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
+            <a href="/#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
+            <a href="/#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
+            <a href="/#contact" className="mobile-project-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
               شروع پروژه <ArrowUpLeft size={16} />
             </a>
           </nav>

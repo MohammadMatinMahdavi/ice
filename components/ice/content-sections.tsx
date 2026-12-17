@@ -1,40 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { ArrowUpLeft, MoveUpRight, Check, Package, Video, Aperture, Bot, Globe, Workflow, Palette, Clapperboard, Megaphone, ShoppingBag, MessageCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-const request = (service: string) => "mailto:hello@ice.studio?subject=" + encodeURIComponent("درخواست خدمات Plixo: " + service) + "&body=" + encodeURIComponent("سلام، برای " + service + " مشاوره و برآورد قیمت می‌خواهم.");
-const portfolio = [
-  { image: "/images/portfolio/service-01.jpg", title: "طراحی سایت", type: "DESIGN / WEB" },
-  { image: "/images/portfolio/service-02.jpg", title: "طراحی سایت فروشگاهی", type: "E-COMMERCE" },
-  { image: "/images/portfolio/service-03.jpg", title: "طراحی UI و UX", type: "UI / UX" },
-  { image: "/images/portfolio/service-04.jpg", title: "لوگو و هویت بصری", type: "BRAND IDENTITY" },
-  { image: "/images/portfolio/service-05.jpg", title: "طراحی پست و استوری", type: "SOCIAL DESIGN" },
-  { image: "/images/portfolio/service-06.jpg", title: "چاپ و بسته‌بندی", type: "PRINT / PACKAGING" },
-  { image: "/images/portfolio/service-07.jpg", title: "پرزنتیشن شرکتی", type: "PRESENTATION" },
-  { image: "/images/portfolio/service-08.jpg", title: "برنامه‌نویسی اختصاصی", type: "CUSTOM DEVELOPMENT" },
-  { image: "/images/portfolio/service-09.jpg", title: "توسعه وردپرس", type: "WORDPRESS" },
-  { image: "/images/portfolio/service-10.jpg", title: "اپلیکیشن موبایل", type: "MOBILE APP" },
-  { image: "/images/portfolio/service-11.jpg", title: "فروشگاه آنلاین", type: "ONLINE STORE" },
-  { image: "/images/portfolio/service-12.jpg", title: "ربات تلگرام و مینی‌اپ", type: "TELEGRAM / MINI APP" },
-  { image: "/images/portfolio/service-13.jpg", title: "CRM اختصاصی", type: "CUSTOM CRM" },
-  { image: "/images/portfolio/service-14.jpg", title: "n8n و Workflow", type: "WORKFLOW AUTOMATION" },
-  { image: "/images/portfolio/service-15.jpg", title: "ویدیو تبلیغاتی", type: "ADVERTISING VIDEO" },
-  { image: "/images/portfolio/service-16.jpg", title: "ریلز و ویدیو کوتاه", type: "SHORT-FORM VIDEO" },
-  { image: "/images/portfolio/service-17.jpg", title: "موشن گرافیک و CGI", type: "MOTION / CGI" },
-  { image: "/images/portfolio/service-18.jpg", title: "عکاسی و تولید محتوا", type: "PHOTO / CONTENT" },
-  { image: "/images/portfolio/service-19.jpg", title: "مدیریت شبکه‌های اجتماعی", type: "SOCIAL MEDIA" },
-  { image: "/images/portfolio/service-20.jpg", title: "تبلیغات و کمپین دیجیتال", type: "DIGITAL CAMPAIGNS" },
-  { image: "/images/portfolio/service-21.jpg", title: "سئو و استراتژی محتوا", type: "SEO / CONTENT STRATEGY" },
-  { image: "/images/portfolio/service-22.jpg", title: "کپی‌رایتینگ", type: "COPYWRITING" },
-  { image: "/images/portfolio/service-23.jpg", title: "تصاویر محصول با AI", type: "AI PRODUCT VISUALS" },
-  { image: "/images/portfolio/service-24.jpg", title: "ویدیو و آواتار هوشمند", type: "AI VIDEO / AVATAR" },
-  { image: "/images/portfolio/service-25.jpg", title: "چت‌بات و ایجنت هوشمند", type: "AI CHATBOTS" },
-  { image: "/images/portfolio/service-26.jpg", title: "اتوماسیون هوشمند", type: "AI AUTOMATION" },
-  { image: "/images/portfolio/service-27.jpg", title: "ابزارهای اختصاصی AI", type: "CUSTOM AI TOOLS" },
-  { image: "/images/portfolio/service-28.jpg", title: "مشاوره و پیاده‌سازی AI", type: "AI CONSULTING" }
-];
+const request = (_service: string) => "https://t.me/plixo_ir";
 const aiServices = [
   { icon: Package, title: "تصاویر محصول با هوش مصنوعی", desc: "تصاویر حرفه‌ای محصول با کیفیت استودیویی، بدون نیاز به عکاسی سنتی.", price: "استعلام قیمت", tag: "AI VISUALS", tone: "violet" },
   { icon: Video, title: "ویدیو تبلیغاتی و آواتار AI", desc: "ویدیوهای تبلیغاتی و پرزنتورهای هوشمند برای معرفی خدمات و محصولات.", price: "استعلام قیمت", tag: "VIDEO / AVATARS", tone: "pink" },
@@ -66,8 +38,60 @@ const faqs = [
 ];
 const fade = { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .55 } };
 
+const portfolioCatalog = [
+  { key: "service-01", title: "طراحی سایت", type: "DESIGN / WEB" },
+  { key: "service-02", title: "طراحی سایت فروشگاهی", type: "E-COMMERCE" },
+  { key: "service-03", title: "طراحی UI و UX", type: "UI / UX" },
+  { key: "service-04", title: "لوگو و هویت بصری", type: "BRAND IDENTITY" },
+  { key: "service-05", title: "طراحی پست و استوری", type: "SOCIAL DESIGN" },
+  { key: "service-06", title: "چاپ و بسته‌بندی", type: "PRINT / PACKAGING" },
+  { key: "service-07", title: "پرزنتیشن شرکتی", type: "PRESENTATION" },
+  { key: "service-08", title: "برنامه‌نویسی اختصاصی", type: "CUSTOM DEVELOPMENT" },
+  { key: "service-09", title: "توسعه وردپرس", type: "WORDPRESS" },
+  { key: "service-10", title: "اپلیکیشن موبایل", type: "MOBILE APP" },
+  { key: "service-11", title: "فروشگاه آنلاین", type: "ONLINE STORE" },
+  { key: "service-12", title: "ربات تلگرام و مینی‌اپ", type: "TELEGRAM / MINI APP" },
+  { key: "service-13", title: "CRM اختصاصی", type: "CUSTOM CRM" },
+  { key: "service-14", title: "n8n و Workflow", type: "WORKFLOW AUTOMATION" },
+  { key: "service-15", title: "ویدیو تبلیغاتی", type: "ADVERTISING VIDEO" },
+  { key: "service-16", title: "ریلز و ویدیو کوتاه", type: "SHORT-FORM VIDEO" },
+  { key: "service-17", title: "موشن گرافیک و CGI", type: "MOTION / CGI" },
+  { key: "service-18", title: "عکاسی و تولید محتوا", type: "PHOTO / CONTENT" },
+  { key: "service-19", title: "مدیریت شبکه‌های اجتماعی", type: "SOCIAL MEDIA" },
+  { key: "service-20", title: "تبلیغات و کمپین دیجیتال", type: "DIGITAL CAMPAIGNS" },
+  { key: "service-21", title: "سئو و استراتژی محتوا", type: "SEO / CONTENT STRATEGY" },
+  { key: "service-22", title: "کپی‌رایتینگ", type: "COPYWRITING" },
+  { key: "service-23", title: "تصاویر محصول با AI", type: "AI PRODUCT VISUALS" },
+  { key: "service-24", title: "ویدیو و آواتار هوشمند", type: "AI VIDEO / AVATAR" },
+  { key: "service-25", title: "چت‌بات و ایجنت هوشمند", type: "AI CHATBOTS" },
+  { key: "service-26", title: "اتوماسیون هوشمند", type: "AI AUTOMATION" },
+  { key: "service-27", title: "ابزارهای اختصاصی AI", type: "CUSTOM AI TOOLS" },
+  { key: "service-28", title: "مشاوره و پیاده‌سازی AI", type: "AI CONSULTING" },
+];
+
 export function Portfolio() {
-  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{portfolio.map((item, i) => <motion.a href="#contact" className="hm-portfolio-item" key={item.title} {...fade} transition={{ duration: .45, delay: (i % 4) * .05 }}><img src={item.image} alt={item.title} loading="lazy" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></motion.a>)}</div><p className="hm-portfolio-note">برای جایگزینی نمونه‌کارها، تصاویر پوشه public/images/portfolio را با پروژه‌های واقعی Plixo جایگزین کن.</p></div></section>;
+  const [items, setItems] = useState<{ key: string; image: string; title: string; type: string }[]>([]);
+
+  useEffect(() => {
+    fetch("/api/homepage-images")
+      .then((response) => response.ok ? response.json() : [])
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        const imageByKey = new Map<string, string>(
+          rows
+            .filter((row) => row.section === "portfolio" && row.key && row.image_url)
+            .map((row) => [row.key, row.image_url]),
+        );
+        const databaseItems = portfolioCatalog.flatMap((project) => {
+          const image = imageByKey.get(project.key);
+          return image ? [{ ...project, image }] : [];
+        });
+        setItems(databaseItems);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب.</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.length ? items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.key}><Image src={item.image} alt={item.title} fill sizes="(max-width: 680px) 50vw, (max-width: 1024px) 33vw, 25vw" quality={75} loading="lazy" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>) : <p className="hm-portfolio-note">نمونه‌کارها پس از ثبت تصاویر در فضای Plixo نمایش داده می‌شوند.</p>}</div></div></section>;
 }
 
 export function AIServiceCards() {
@@ -79,7 +103,7 @@ export function CreativeServices() {
 }
 
 export function Process() {
-  return <section className="hm-section hm-process" id="process"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> HOW IT WORKS</span><h2>سه قدم <span className="gradient-type">ساده.</span></h2></div></div><div className="hm-steps">{steps.map(([number, title, desc, image]) => <motion.article className="hm-step hm-step-image" key={number} {...fade}><img className="hm-step-image-bg" src={image} alt="" loading="lazy" /><span className="hm-step-number">{number}</span><div className="hm-step-copy"><h3>{title}</h3><p>{desc}</p></div><i><Check size={16} /></i></motion.article>)}</div></div></section>;
+  return <section className="hm-section hm-process" id="process"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> HOW IT WORKS</span><h2>سه قدم <span className="gradient-type">ساده.</span></h2></div></div><div className="hm-steps">{steps.map(([number, title, desc, image]) => <article className="hm-step hm-step-image" key={number}><Image className="hm-step-image-bg" src={image} alt="" fill sizes="(max-width: 680px) 100vw, 33vw" loading="lazy" quality={72} /><span className="hm-step-number">{number}</span><div className="hm-step-copy"><h3>{title}</h3><p>{desc}</p></div><i><Check size={16} /></i></article>)}</div></div></section>;
 }
 
 export function FAQ() {
@@ -87,13 +111,25 @@ export function FAQ() {
 }
 
 export function ProductPromo() {
-  return <section className="hm-product-promo"><div className="container"><div className="hm-product-card"><div className="hm-product-orbit" /><div className="hm-product-copy"><span className="eyebrow"><span className="eyebrow-mark" /> BEYOND CREATIVE</span><h2>یک قدم جلوتر؛<br /><span className="gradient-type">سیستم‌های هوشمند</span> برای کسب‌وکار.</h2><p>از چت‌بات و ایجنت‌های پاسخ‌گو تا اتوماسیون فرایندها و ابزارهای اختصاصی؛ راهکارهایی که کارهای روزمره را ساده‌تر می‌کنند.</p><a href="#contact" className="button button-primary">مشاوره راهکار هوشمند <ArrowUpLeft size={16} /></a></div><div className="hm-product-visual"><div className="hm-dashboard"><div className="hm-dashboard-top"><i /><i /><i /><span>PLIXO / SMART SYSTEMS</span></div><div className="hm-dashboard-content"><div className="hm-dashboard-stat"><small>LEADS CAPTURED</small><b>+128%</b><span>↗ this month</span></div><div className="hm-dashboard-bars"><i /><i /><i /><i /><i /><i /><i /></div><div className="hm-dashboard-row"><span /><b>AI ASSISTANT</b><em>ACTIVE</em></div><div className="hm-dashboard-row"><span /><b>WORKFLOW</b><em>READY</em></div></div></div></div></div></div></section>;
+  return <section className="hm-product-promo"><div className="container"><div className="hm-product-card"><div className="hm-product-orbit" /><div className="hm-product-copy"><span className="eyebrow"><span className="eyebrow-mark" /> BEYOND CREATIVE</span><h2>یک قدم جلوتر؛<br /><span className="gradient-type">سیستم‌های هوشمند</span> برای کسب‌وکار.</h2><p>از چت‌بات و ایجنت‌های پاسخ‌گو تا اتوماسیون فرایندها و ابزارهای اختصاصی؛ راهکارهایی که کارهای روزمره را ساده‌تر می‌کنند.</p><a href="/#contact" className="button button-primary">مشاوره راهکار هوشمند <ArrowUpLeft size={16} /></a></div><div className="hm-product-visual"><div className="hm-dashboard"><div className="hm-dashboard-top"><i /><i /><i /><span>PLIXO / SMART SYSTEMS</span></div><div className="hm-dashboard-content"><div className="hm-dashboard-stat"><small>LEADS CAPTURED</small><b>+128%</b><span>↗ this month</span></div><div className="hm-dashboard-bars"><i /><i /><i /><i /><i /><i /><i /></div><div className="hm-dashboard-row"><span /><b>AI ASSISTANT</b><em>ACTIVE</em></div><div className="hm-dashboard-row"><span /><b>WORKFLOW</b><em>READY</em></div></div></div></div></div></div></section>;
+}
+
+export function SocialPresence() {
+  const platforms = [
+    { name: "بله", label: "BALE", href: "https://ble.ir/plixo_ir", tone: "bale" },
+    { name: "سروش", label: "Soroush", href: "https://splus.ir/plixo_ir", tone: "soroush" },
+    { name: "روبیکا", label: "RUBIKA", href: "https://rubika.ir/plixo_ir", tone: "rubika" },
+  ];
+  return <section className="hm-social-presence" aria-labelledby="hm-social-title"><div className="container">
+    <div className="hm-social-presence-heading"><span className="eyebrow"><span className="eyebrow-mark" /> FIND US ELSEWHERE</span><h2 id="hm-social-title">در این پیام‌رسان‌ها هم <span className="gradient-type">پاسخ‌گوی شماییم.</span></h2><p>برای ارتباط و پیگیری، Plixo را با شناسه plixo_ir در این پلتفرم‌ها پیدا کنید.</p></div>
+    <div className="hm-social-presence-grid">{platforms.map((platform) => <a className={"hm-social-presence-card " + platform.tone} href={platform.href} target="_blank" rel="noreferrer" key={platform.tone}><span className="hm-social-presence-mark">{platform.name.slice(0,1)}</span><span><small>{platform.label}</small><b>{platform.name}</b><em>@plixo_ir</em></span><ArrowUpLeft size={18}/></a>)}</div>
+  </div></section>;
 }
 
 export function Contact() {
-  return <section className="hm-final-cta" id="contact"><div className="container"><div className="hm-final-inner"><span className="eyebrow"><span className="eyebrow-mark" /> LET'S BUILD SOMETHING</span><h2>نمی‌خواهی وارد جزئیات شوی؟<br /><span className="gradient-type">فقط صحبت کنیم.</span></h2><p>یک پیام کافی است؛ راهکار و برآورد اولیه را با هم پیدا می‌کنیم.</p><a href={request("شروع پروژه")} className="button button-primary">گفت‌وگو با Plixo <ArrowUpLeft size={17} /></a><small>پاسخ‌گویی از طریق راه ارتباطی ثبت‌شده</small></div></div></section>;
+  return <section className="hm-final-cta" id="contact"><div className="container"><div className="hm-final-inner"><span className="eyebrow"><span className="eyebrow-mark" /> LET'S BUILD SOMETHING</span><h2>نمی‌خواهی وارد جزئیات شوی؟<br /><span className="gradient-type">فقط صحبت کنیم.</span></h2><p>یک پیام کافی است؛ راهکار و برآورد اولیه را با هم پیدا می‌کنیم.</p><a href="https://t.me/plixo_ir" target="_blank" rel="noreferrer" className="button button-primary">گفت‌وگو با Plixo <ArrowUpLeft size={17} /></a><small>پاسخ‌گویی از طریق راه ارتباطی ثبت‌شده</small></div></div></section>;
 }
 
 export function Footer() {
-  return <footer className="hm-footer"><div className="container"><div className="hm-footer-main"><div><a href="#home" className="brand-lockup"><span className="brand-symbol">✳</span><span>PLIXO<small>CREATIVE STUDIO</small></span></a><p>جایی که خلاقیت با تکنولوژی ملاقات می‌کند.</p></div><div><b>دسترسی سریع</b><a href="#services">خدمات</a><a href="#portfolio">نمونه‌کارها</a><a href="#process">فرآیند همکاری</a><a href="#faq">سؤالات متداول</a></div><div><b>ارتباط با ما</b><a href={request("شروع پروژه")}>شروع پروژه</a><a href="https://plixo.ir" target="_blank" rel="noreferrer">Plixo.ir</a></div></div><div className="hm-footer-bottom"><span>© 2026 Plixo Studio. All rights reserved.</span><span className="hm-footer-affiliation">وابسته به شرکت جریان پویای تخیل</span><a href="https://plixo.ir" target="_blank" rel="noreferrer">Plixo.ir</a><a href="#home">بازگشت به بالا ↑</a></div></div></footer>;
+  return <footer className="hm-footer"><div className="container"><div className="hm-footer-main"><div><a href="/#home" className="brand-lockup"><span className="brand-symbol">✳</span><span>PLIXO<small>CREATIVE STUDIO</small></span></a><p>جایی که خلاقیت با تکنولوژی ملاقات می‌کند.</p></div><div><b>دسترسی سریع</b><a href="/#services">خدمات</a><a href="/#portfolio">نمونه‌کارها</a><a href="/#process">فرآیند همکاری</a><a href="/#faq">سؤالات متداول</a></div><div><b>ارتباط با ما</b><a href="https://t.me/plixo_ir" target="_blank" rel="noreferrer">تلگرام Plixo</a><a href="https://eitaa.com/plixo_ir" target="_blank" rel="noreferrer">ایتا Plixo</a><a href="https://plixo.ir" target="_blank" rel="noreferrer">Plixo.ir</a></div></div><div className="hm-footer-bottom"><span>© 2026 Plixo Studio. All rights reserved.</span><span className="hm-footer-affiliation">وابسته به شرکت جریان پویای تخیل</span><a href="https://plixo.ir" target="_blank" rel="noreferrer">Plixo.ir</a><a href="/#home">بازگشت به بالا ↑</a></div></div></footer>;
 }
