@@ -25,7 +25,9 @@ export async function GET() {
     const response = await fetch(endpoint, {
       headers: {
         apikey: anonKey,
-        Authorization: `Bearer ${anonKey}`,
+        ...(anonKey.startsWith("eyJ")
+          ? { Authorization: `Bearer ${anonKey}` }
+          : {}),
       },
       next: { revalidate: 300 },
     });
