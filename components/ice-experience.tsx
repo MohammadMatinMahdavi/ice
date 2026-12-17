@@ -37,9 +37,9 @@ export default function IceExperience() {
         <Hero />
         <ServiceStrip />
         <WhatWeDo onReveal={revealMore} onToggle={toggleMore} expanded={showMore} />
+        <Portfolio />
         {showMore && (
           <>
-            <Portfolio />
             <AIServiceCards />
             <CreativeServices />
             <Process />
