@@ -12,7 +12,6 @@ const cards = [
     sub: "IOS · ANDROID · BOTS",
     icon: Code2,
     tone: "violet",
-    image: "/images/services/01-programming.jpg",
     href: "#creative-services",
   },
   {
@@ -21,7 +20,6 @@ const cards = [
     sub: "ADS · MOTION · CGI",
     icon: Clapperboard,
     tone: "pink",
-    image: "/images/services/02-ai-content.jpg",
     href: "#ai-services",
   },
   {
@@ -30,7 +28,6 @@ const cards = [
     sub: "SHOPPING · LANDING · REDESIGN",
     icon: Code2,
     tone: "cyan",
-    image: "/images/services/03-web-development.jpg",
     href: "#creative-services",
   },
   {
@@ -39,7 +36,6 @@ const cards = [
     sub: "CHATBOTS · APPS · AUTOMATION",
     icon: Bot,
     tone: "lime",
-    image: "/images/services/04-smart-solutions.jpg",
     href: "#ai-services",
   },
 ];
@@ -107,8 +103,8 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
             >
               <img
                 className="hm-category-card-image"
-                src={imageUrls[card.key] ?? card.image}
-                alt=""
+                src={imageUrls[card.key]}
+                alt={card.title}
                 loading="lazy"
               />
               <span className="hm-category-card-shade" aria-hidden="true" />
