@@ -62,7 +62,7 @@ export async function GET() {
     const base = supabaseUrl.replace(/\/$/, "");
     const images = rows.map((row) => ({
       ...row,
-      image_url: `${base}/storage/v1/object/public/plixo-images/${row.image_path
+      image_url: `/api/homepage-images/file/${row.image_path
         .split("/")
         .map(encodeURIComponent)
         .join("/")}`,
