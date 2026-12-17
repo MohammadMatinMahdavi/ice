@@ -59,7 +59,6 @@ export async function GET() {
       sort_order: number;
     }>;
 
-    const base = supabaseUrl.replace(/\/$/, "");
     const images = rows.map((row) => ({
       ...row,
       image_url: `/api/homepage-images/file/${row.image_path
