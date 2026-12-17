@@ -33,8 +33,18 @@ export async function GET() {
     });
 
     if (!response.ok) {
+      const upstreamError = await response.text();
+      console.error("Supabase homepage images request failed:", {
+        status: response.status,
+        body: upstreamError.slice(0, 1500),
+      });
+
       return NextResponse.json(
-        { error: "Could not load homepage images." },
+        {
+          error: "Could not load homepage images.",
+          upstreamStatus: response.status,
+          details: upstreamError.slice(0, 1500),
+        },
         { status: 502 },
       );
     }
