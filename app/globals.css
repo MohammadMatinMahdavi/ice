@@ -1308,7 +1308,7 @@ body {
 .plixo-loader {
   position:fixed; z-index:1000; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:9px; background:radial-gradient(ellipse at 50% 42%,rgba(139,92,246,.18),transparent 38%),#09090f;
-  pointer-events:none;
+  pointer-events:auto;
 }
 .plixo-loader-mark {
   display:grid; place-items:center; width:70px; height:70px; margin-bottom:8px;
