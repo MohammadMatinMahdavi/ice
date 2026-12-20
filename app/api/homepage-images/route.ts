@@ -51,7 +51,7 @@ export async function GET() {
 
     const rows = (await response.json()) as Array<{
       key: string;
-      section: "service" | "portfolio";
+      section: "service" | "portfolio" | "process";
       title: string;
       type: string | null;
       image_path: string;
