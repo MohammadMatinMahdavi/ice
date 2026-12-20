@@ -1444,3 +1444,27 @@ a:active, button:active { transform:scale(.985); }
 .service-loading-short{width:38%;height:13px}.service-loading-title{grid-column:1;width:85%;height:42px}.service-loading-line:not(.service-loading-short):not(.service-loading-title){grid-column:1;height:14px}.service-loading-medium{width:70%}.service-loading-visual{grid-column:2;grid-row:1/5;min-height:290px;border-radius:18px}
 @keyframes service-skeleton{to{background-position-x:-220%}}
 @media(max-width:700px){.service-loading-panel{grid-template-columns:1fr}.service-loading-visual{grid-column:1;grid-row:auto;min-height:210px}}
+
+
+/* Final homepage polish */
+.hm-social-primary-card {
+  animation: hm-social-idle-glow 3.8s ease-in-out infinite;
+  box-shadow: 0 12px 38px color-mix(in srgb,var(--social),transparent 82%), 0 0 22px color-mix(in srgb,var(--social),transparent 88%), inset 0 1px rgba(255,255,255,.1);
+}
+.hm-social-primary-card:nth-child(2) { animation-delay: -1.9s; }
+.hm-social-primary-card:hover,
+.hm-social-primary-card:focus-visible {
+  animation-play-state: paused;
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 18px 48px color-mix(in srgb,var(--social),transparent 68%), 0 0 28px color-mix(in srgb,var(--social),transparent 76%), inset 0 1px rgba(255,255,255,.16);
+}
+@keyframes hm-social-idle-glow {
+  0%,100% { box-shadow: 0 12px 34px color-mix(in srgb,var(--social),transparent 84%), 0 0 15px color-mix(in srgb,var(--social),transparent 91%), inset 0 1px rgba(255,255,255,.08); }
+  50% { box-shadow: 0 14px 40px color-mix(in srgb,var(--social),transparent 77%), 0 0 26px color-mix(in srgb,var(--social),transparent 83%), inset 0 1px rgba(255,255,255,.13); }
+}
+.hm-final-cta { margin-top: clamp(42px,6vw,76px); }
+.hm-faq-answer { margin-inline: 12px; padding: 14px 16px; border-radius: 0 0 10px 10px; background: rgba(255,255,255,.025); }
+.hm-step-image-fallback { position:absolute; z-index:-2; inset:0; background: radial-gradient(ellipse at 75% 15%,rgba(139,92,246,.34),transparent 48%), linear-gradient(135deg,#171522,#0d0c14); }
+@media(prefers-reduced-motion:reduce) {
+  .hm-social-primary-card,.hm-social-primary-card:nth-child(2) { animation:none!important; }
+}
