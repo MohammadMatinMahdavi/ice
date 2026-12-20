@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function GET() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -19,7 +20,7 @@ export async function GET() {
         apikey: anonKey,
         ...(anonKey.startsWith("eyJ") ? { Authorization: `Bearer ${anonKey}` } : {}),
       },
-      next: { revalidate: 300 },
+      cache: "no-store",
     });
     if (!response.ok) {
       const details = await response.text();
@@ -33,7 +34,7 @@ export async function GET() {
     return NextResponse.json(rows.map((row) => ({
       ...row,
       image_url: `/api/homepage-images/file/${row.asset_path.split("/").map(encodeURIComponent).join("/")}`,
-    })), { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } });
+    })), { headers: { "Cache-Control": "no-store, max-age=0" } });
   } catch (error) {
     console.error("Brand assets API failed:", error);
     return NextResponse.json({ error: "Brand assets are temporarily unavailable." }, { status: 500 });
