@@ -1359,3 +1359,9 @@ body {
 .hm-social-primary-card:focus-visible, .hm-social-presence-card:focus-visible { outline:2px solid var(--channel,var(--platform)); outline-offset:4px; }
 .hm-faq-item [data-radix-accordion-content] > div { padding-inline:2px; }
 .services-mega { will-change:transform,opacity; }
+
+.plixo-loader.is-leaving { animation:plixo-loader-out .45s ease forwards; }
+.mobile-nav { animation:none; overflow:hidden; }
+a, button { -webkit-tap-highlight-color:transparent; }
+a:active, button:active { transform:scale(.985); }
+.hm-expanded-content > section { animation:plixo-section-in .58s var(--ease-premium) both; }
