@@ -79,7 +79,7 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
         <div className="hm-section-heading">
           <div>
             <span className="eyebrow">
-              <span className="eyebrow-mark" /> WHAT WE CREATE
+              <span className="eyebrow-mark" /> آنچه خلق می‌کنیم
             </span>
             <h2>
               از ایده تا <span className="gradient-type">اثرگذاری</span>
