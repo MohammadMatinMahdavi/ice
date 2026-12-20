@@ -1481,3 +1481,25 @@ a:active, button:active { transform:scale(.985); }
 .service-navigation-spinner{width:48px;height:48px;border:2px solid rgba(255,255,255,.1);border-top-color:#a78bfa;border-left-color:#67e8f9;border-radius:50%;animation:service-navigation-spin .8s linear infinite}
 @keyframes service-navigation-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.service-navigation-spinner{animation:none}}
+
+
+/* Three equal ticker groups: move exactly one group per loop for a gap-free cycle */
+.hm-service-strip-premium .hm-service-track{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  width:max-content!important;
+  gap:0!important;
+  animation:hmStripThreeGroupLoop 38s linear infinite!important;
+  will-change:transform;
+}
+.hm-service-strip-premium .hm-service-group{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  white-space:nowrap;
+}
+@keyframes hmStripThreeGroupLoop{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-33.3333333333%,0,0)}
+}
+.hm-service-strip-premium:hover .hm-service-track{animation-play-state:running!important}
