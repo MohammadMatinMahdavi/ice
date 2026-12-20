@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { serviceGroups } from "@/lib/services";
@@ -15,6 +15,9 @@ export function Header({ onReveal }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopMegaOpen, setDesktopMegaOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const megaCloseTimer = useRef<number | null>(null);
+  const openMega = () => { if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current); setDesktopMegaOpen(true); };
+  const scheduleMegaClose = () => { if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current); megaCloseTimer.current = window.setTimeout(() => setDesktopMegaOpen(false), 260); };
 
   const go = (selector: string) => {
     setMobileOpen(false);
@@ -47,7 +50,8 @@ export function Header({ onReveal }: HeaderProps) {
                 className="nav-services-trigger"
                 aria-expanded={desktopMegaOpen}
                 aria-haspopup="true"
-                onMouseEnter={() => setDesktopMegaOpen(true)}
+                onMouseEnter={openMega}
+                onMouseLeave={scheduleMegaClose}
                 onFocus={() => setDesktopMegaOpen(true)}
                 onClick={() => setDesktopMegaOpen((value) => !value)}
               >
@@ -55,7 +59,7 @@ export function Header({ onReveal }: HeaderProps) {
               </button>
               <AnimatePresence>
               {desktopMegaOpen && (
-                <motion.div className="services-mega" initial={{ opacity: 0, y: -14, scale: .985, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, y: -9, scale: .99, filter: "blur(3px)" }} transition={{ duration: .42, ease: [.22, 1, .36, 1] }}>
+                <motion.div onMouseEnter={openMega} onMouseLeave={scheduleMegaClose} className="services-mega" initial={{ opacity: 0, y: -14, scale: .985, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, y: -9, scale: .99, filter: "blur(3px)" }} transition={{ duration: .42, ease: [.22, 1, .36, 1] }}>
                   <aside className="services-mega-feature">
                     <span className="services-feature-tag"><Sparkles size={13} /> PLIXO / SERVICES</span>
                     <div className="services-feature-icon"><Bot size={27} /></div>
@@ -96,7 +100,7 @@ export function Header({ onReveal }: HeaderProps) {
           </nav>
 
           <a href="/#contact" className="button button-primary nav-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
-            شروع پروژه <ArrowUpLeft size={16} />
+            شروع پروژه
           </a>
 
           <button
@@ -144,20 +148,13 @@ export function Header({ onReveal }: HeaderProps) {
             <a href="/#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
             <a href="/#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
             <a href="/#contact" className="mobile-project-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
-              شروع پروژه <ArrowUpLeft size={16} />
+              شروع پروژه
             </a>
           </motion.nav>
         )}
         </AnimatePresence>
       </div>
 
-      {desktopMegaOpen && (
-        <div
-          className="services-mega-dismiss-zone"
-          aria-hidden="true"
-          onMouseEnter={() => setDesktopMegaOpen(false)}
-        />
-      )}
     </header>
   );
 }
