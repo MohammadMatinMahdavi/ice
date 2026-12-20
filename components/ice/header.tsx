@@ -4,6 +4,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { serviceGroups } from "@/lib/services";
 import { Menu, X, Sparkles, Bot } from "lucide-react";
 
@@ -12,12 +13,21 @@ type HeaderProps = { onReveal?: () => void };
 const groups = serviceGroups;
 
 export function Header({ onReveal }: HeaderProps) {
+  const router = useRouter();
+  const [navigatingService, setNavigatingService] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopMegaOpen, setDesktopMegaOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const megaCloseTimer = useRef<number | null>(null);
   const openMega = () => { if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current); setDesktopMegaOpen(true); };
   const scheduleMegaClose = () => { if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current); megaCloseTimer.current = window.setTimeout(() => setDesktopMegaOpen(false), 260); };
+  const navigateToService = (slug: string, title: string) => {
+    setNavigatingService(title);
+    setDesktopMegaOpen(false);
+    setMobileOpen(false);
+    setMobileServicesOpen(false);
+    router.push(`/services/${slug}`);
+  };
 
   const go = (selector: string) => {
     setMobileOpen(false);
@@ -36,6 +46,13 @@ export function Header({ onReveal }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="container">
+        {navigatingService && (
+          <div className="service-navigation-loader" role="status" aria-live="polite">
+            <span className="service-navigation-spinner" aria-hidden="true" />
+            <strong>در حال ورود به {navigatingService}</strong>
+            <span>لطفاً چند لحظه صبر کنید</span>
+          </div>
+        )}
         <div className="nav-shell">
           <a href="/#home" className="brand-lockup" aria-label="Plixo Creative Studio">
             <img className="brand-logo" src="/api/homepage-images/file/brand/plixo-logo.png" alt="" width={42} height={42} />
@@ -79,7 +96,7 @@ export function Header({ onReveal }: HeaderProps) {
                           <ul>
                             {group.services.map((service) => (
                               <li key={service.slug}>
-                                <Link href={`/services/${service.slug}`} onClick={() => setDesktopMegaOpen(false)}>
+                                <Link href={`/services/${service.slug}`} onClick={(event) => { event.preventDefault(); navigateToService(service.slug, service.title); }}>
                                   <span>{service.title}<small>{group.title}</small></span>
                                   
                                 </Link>
@@ -135,7 +152,7 @@ export function Header({ onReveal }: HeaderProps) {
                     <section key={group.title}>
                       <b><Icon size={15} />{group.title}</b>
                       {group.services.map((service) => (
-                        <Link href={`/services/${service.slug}`} key={service.slug} onClick={() => { setMobileOpen(false); setMobileServicesOpen(false); }}>
+                        <Link href={`/services/${service.slug}`} key={service.slug} onClick={(event) => { event.preventDefault(); navigateToService(service.slug, service.title); }}>
                           {service.title}
                         </Link>
                       ))}
