@@ -23,7 +23,7 @@ export function Hero() {
     <div className="container hm-hero-inner">
       <motion.div className="hm-hero-copy hm-hero-copy-centered" initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75, ease: [.22, 1, .36, 1] }}>
         <span className="eyebrow"><span className="eyebrow-mark" /> PLIXO CREATIVE STUDIO · AI POWERED</span>
-        <h1>ایده‌های بزرگ،<br /><span className="gradient-type">تجربه‌های ماندگار.</span></h1>
+        <h1>ایده‌های بزرگ،<br /><span className="gradient-type">تجربه‌های ماندگار</span></h1>
         <p className="hm-hero-subtitle">از تصویر و ویدیو تا برندینگ و سیستم‌های هوشمند؛ برای رشد کسب‌وکارت، راه‌حل خلاق می‌سازیم.</p>
         <div className="hm-hero-capabilities"><span>VISUALS</span><i /> <span>VIDEO</span><i /> <span>BRANDING</span><i /> <span>AI SYSTEMS</span></div>
         <div className="hm-social-primary" aria-label="ارتباط با Plixo">
