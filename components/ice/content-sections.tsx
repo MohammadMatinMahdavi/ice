@@ -138,11 +138,11 @@ export function ProductPromo() {
 }
 
 export function SocialPresence() {
-  const [brandAssets, setBrandAssets] = useState<Record<string, string>>({});
+  const [brandAssets, setBrandAssets] = useState<Record<string, { image_url: string; href?: string; handle?: string }>>({});
   useEffect(() => {
     fetch("/api/brand-assets").then((response) => response.ok ? response.json() : []).then((rows) => {
       if (!Array.isArray(rows)) return;
-      setBrandAssets(Object.fromEntries(rows.filter((row) => row.image_url).map((row) => [row.key, row.image_url])));
+      setBrandAssets(Object.fromEntries(rows.filter((row) => row.image_url).map((row) => [row.key, { image_url: row.image_url, href: row.href, handle: row.handle }])));
     }).catch(() => undefined);
   }, []);
   const platforms = [
@@ -152,7 +152,7 @@ export function SocialPresence() {
   ];
   return <section className="hm-social-presence" aria-labelledby="hm-social-title"><div className="container">
     <div className="hm-social-presence-heading"><span className="eyebrow"><span className="eyebrow-mark" /> FIND US ELSEWHERE</span><h2 id="hm-social-title">در این پیام‌رسان‌ها هم <span className="gradient-type">پاسخ‌گوی شما هستیم</span></h2><p>برای ارتباط و پیگیری، حساب رسمی Plixo را در این پیام‌رسان‌ها دنبال کنید.</p></div>
-    <div className="hm-social-presence-grid">{platforms.map((platform) => <a className={"hm-social-presence-card " + platform.tone} href={platform.href} target="_blank" rel="noreferrer" key={platform.tone}><span className="hm-social-presence-mark">{brandAssets[platform.key] ? <img src={brandAssets[platform.key]} alt="" /> : <span aria-hidden="true">{platform.name.slice(0,1)}</span>}</span><span><b>{platform.name}</b><em>@plixo_ir</em></span></a>)}</div>
+    <div className="hm-social-presence-grid">{platforms.map((platform) => <a className={"hm-social-presence-card " + platform.tone} href={brandAssets[platform.key]?.href || platform.href} target="_blank" rel="noreferrer" key={platform.tone}><span className="hm-social-presence-mark">{brandAssets[platform.key]?.image_url ? <img src={brandAssets[platform.key].image_url} alt="" /> : <span aria-hidden="true">{platform.name.slice(0,1)}</span>}</span><span><b>{platform.name}</b><em>{brandAssets[platform.key]?.handle || "@plixo_ir"}</em></span></a>)}</div>
   </div></section>;
 }
 
