@@ -107,7 +107,30 @@ export function Process() {
 }
 
 export function FAQ() {
-  return <section className="hm-section hm-faq" id="faq"><div className="container hm-faq-layout"><div><span className="eyebrow"><span className="eyebrow-mark" /> FAQ</span><h2>سؤالات <span className="gradient-type">متداول</span></h2><p>پاسخ پرسش خود را پیدا نکردید؟ با ما در ارتباط باشید.</p><a href={request("پرسش درباره خدمات")} className="button button-outline">پرسیدن سؤال <MessageCircle size={15} /></a></div><Accordion type="single" collapsible className="hm-faq-list">{faqs.map(([q, a], i) => <AccordionItem value={"faq-" + i} key={q} className="hm-faq-item"><AccordionTrigger>{q}</AccordionTrigger><AccordionContent>{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
+  return (
+    <section className="hm-section hm-faq" id="faq">
+      <div className="container hm-faq-layout">
+        <div className="hm-faq-intro">
+          <span className="eyebrow"><span className="eyebrow-mark" /> FAQ / راهنمای همکاری</span>
+          <h2>پاسخ پرسش‌های <span className="gradient-type">شما</span></h2>
+          <p>اطلاعات موردنیاز برای آشنایی با خدمات و روند همکاری با Plixo را اینجا پیدا کنید.</p>
+          <a href={request("پرسش درباره خدمات")} className="button button-outline">سؤال دیگری دارید؟ <MessageCircle size={15} /></a>
+          <div className="hm-faq-note"><span className="hm-faq-note-icon"><MessageCircle size={17}/></span><span><b>در ارتباط هستیم</b><small>برای دریافت راهنمایی بیشتر، پیام دهید.</small></span></div>
+        </div>
+        <div className="hm-faq-content">
+          <div className="hm-faq-content-heading"><span>پرسش‌های پرتکرار</span><small>{faqs.length.toString().padStart(2,"0")} پاسخ</small></div>
+          <Accordion type="single" collapsible className="hm-faq-list">
+            {faqs.map(([q, a], i) => (
+              <AccordionItem value={"faq-" + i} key={q} className="hm-faq-item">
+                <AccordionTrigger><span className="hm-faq-number">{String(i + 1).padStart(2,"0")}</span><span className="hm-faq-question">{q}</span></AccordionTrigger>
+                <AccordionContent><div className="hm-faq-answer">{a}</div></AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function ProductPromo() {
@@ -136,5 +159,5 @@ export function Contact() {
 }
 
 export function Footer() {
-  return <footer className="hm-footer"><div className="container"><div className="hm-footer-main"><div><a href="/#home" className="brand-lockup"><span className="brand-symbol">✳</span><span>PLIXO<small>CREATIVE STUDIO</small></span></a><p>پیوند خلاقیت، فناوری و راهکارهای اثرگذار.</p></div><div><b>دسترسی سریع</b><a href="/#services">خدمات</a><a href="/#portfolio">نمونه‌کارها</a><a href="/#process">فرآیند همکاری</a><a href="/#faq">سؤالات متداول</a></div><div><b>ارتباط با ما</b><a href="https://t.me/plixo_ir" target="_blank" rel="noreferrer">تلگرام Plixo</a><a href="https://eitaa.com/plixo_ir" target="_blank" rel="noreferrer">ایتا Plixo</a><a href="https://plixo.ir" target="_blank" rel="noreferrer">Plixo.ir</a></div></div><div className="hm-footer-bottom"><span>© 2026 Plixo Studio. All rights reserved.</span><span className="hm-footer-affiliation">وابسته به شرکت جریان پویای تخیل</span><a href="https://plixo.ir" target="_blank" rel="noreferrer">Plixo.ir</a><a href="/#home">بازگشت به بالا ↑</a></div></div></footer>;
+  return <footer className="hm-footer"><div className="container"><div className="hm-footer-main"><div><a href="/#home" className="brand-lockup" aria-label="Plixo Creative Studio"><img className="brand-logo" src="/api/homepage-images/file/brand/plixo-logo.png" alt="" width={42} height={42} /><span>PLIXO<small>CREATIVE STUDIO</small></span></a><p>پیوند خلاقیت، فناوری و راهکارهای اثرگذار.</p></div><div><b>دسترسی سریع</b><a href="/#services">خدمات</a><a href="/#portfolio">نمونه‌کارها</a><a href="/#process">فرآیند همکاری</a><a href="/#faq">سؤالات متداول</a></div><div><b>ارتباط با ما</b><a href="https://t.me/plixo_ir" target="_blank" rel="noreferrer">تلگرام Plixo</a><a href="https://eitaa.com/plixo_ir" target="_blank" rel="noreferrer">ایتا Plixo</a><a href="https://plixo.ir" target="_blank" rel="noreferrer">Plixo.ir</a></div></div><div className="hm-footer-bottom"><span>© 2026 Plixo Studio. All rights reserved.</span><span className="hm-footer-affiliation">وابسته به شرکت جریان پویای تخیل</span><a href="https://plixo.ir" target="_blank" rel="noreferrer">Plixo.ir</a><a href="/#home">بازگشت به بالا ↑</a></div></div></footer>;
 }
