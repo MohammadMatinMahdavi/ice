@@ -1352,3 +1352,10 @@ body {
   .plixo-loader-mark, .plixo-loader i:after { animation:none; }
   .plixo-loader { animation-duration:.01ms; }
 }
+
+
+.hm-social-presence-mark svg { width:34px; height:34px; display:block; }
+.hm-social-presence-mark { display:grid; place-items:center; }
+.hm-social-primary-card:focus-visible, .hm-social-presence-card:focus-visible { outline:2px solid var(--channel,var(--platform)); outline-offset:4px; }
+.hm-faq-item [data-radix-accordion-content] > div { padding-inline:2px; }
+.services-mega { will-change:transform,opacity; }
