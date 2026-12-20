@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpLeft, MoveUpRight, Check, Package, Video, Aperture, Bot, Globe, Workflow, Palette, Clapperboard, Megaphone, ShoppingBag, MessageCircle } from "lucide-react";
+import { ArrowUpLeft, MoveUpRight, Check, Package, Video, Aperture, Bot, Globe, Workflow, Palette, Clapperboard, Megaphone, ShoppingBag, MessageCircle, Eye } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const request = (_service: string) => "https://t.me/plixo_ir";
@@ -91,7 +91,7 @@ export function Portfolio() {
       .catch(() => undefined);
   }, []);
 
-  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.length ? items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.key}><Image src={item.image} alt={item.title} fill sizes="(max-width: 680px) 50vw, (max-width: 1024px) 33vw, 25vw" quality={75} loading="lazy" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><ArrowUpLeft size={17} /></i></div></a>) : <p className="hm-portfolio-note">نمونه‌کارها پس از ثبت تصاویر در فضای Plixo نمایش داده می‌شوند.</p>}</div></div></section>;
+  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SELECTED WORK</span><h2>پروژه‌های <span className="gradient-type">منتخب</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.length ? items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.key}><Image src={item.image} alt={item.title} fill sizes="(max-width: 680px) 50vw, (max-width: 1024px) 33vw, 25vw" quality={75} loading="lazy" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><Eye size={17} /></i></div></a>) : <p className="hm-portfolio-note">نمونه‌کارها پس از ثبت تصاویر در فضای Plixo نمایش داده می‌شوند.</p>}</div></div></section>;
 }
 
 export function AIServiceCards() {
@@ -137,20 +137,22 @@ export function ProductPromo() {
   return <section className="hm-product-promo"><div className="container"><div className="hm-product-card"><div className="hm-product-orbit" /><div className="hm-product-copy"><span className="eyebrow"><span className="eyebrow-mark" /> BEYOND CREATIVE</span><h2>یک گام فراتر؛<br /><span className="gradient-type">سیستم‌های هوشمند</span> برای کسب‌وکارها</h2><p>از چت‌بات و ایجنت‌های پاسخ‌گو تا اتوماسیون فرایندها و ابزارهای اختصاصی؛ راهکارهایی که کارهای روزمره را ساده‌تر می‌کنند.</p><a href="/#contact" className="button button-primary">مشاوره راهکار هوشمند <ArrowUpLeft size={16} /></a></div><div className="hm-product-visual"><div className="hm-dashboard"><div className="hm-dashboard-top"><i /><i /><i /><span>PLIXO / SMART SYSTEMS</span></div><div className="hm-dashboard-content"><div className="hm-dashboard-stat"><small>LEADS CAPTURED</small><b>+128%</b><span>↗ this month</span></div><div className="hm-dashboard-bars"><i /><i /><i /><i /><i /><i /><i /></div><div className="hm-dashboard-row"><span /><b>AI ASSISTANT</b><em>ACTIVE</em></div><div className="hm-dashboard-row"><span /><b>WORKFLOW</b><em>READY</em></div></div></div></div></div></div></section>;
 }
 
-function PlatformMark({ tone }: { tone: string }) {
-  const glyph = tone === "bale" ? "ب" : tone === "soroush" ? "س" : "ا";
-  return <svg viewBox="0 0 48 48" role="img" aria-label={tone === "bale" ? "نشان بله" : tone === "soroush" ? "نشان سروش" : "نشان ایتا"}><rect x="3" y="3" width="42" height="42" rx="14" fill="currentColor" opacity=".13" /><path d="M12 15.5c0-2 1.6-3.5 3.5-3.5h17c2 0 3.5 1.5 3.5 3.5v13c0 2-1.5 3.5-3.5 3.5H23l-7 5v-5h-.5c-1.9 0-3.5-1.5-3.5-3.5Z" fill="none" stroke="currentColor" strokeWidth="2" opacity=".8" /><text x="24" y="29" textAnchor="middle" fontSize="17" fontWeight="800" fill="currentColor">{glyph}</text></svg>;
-}
-
 export function SocialPresence() {
+  const [brandAssets, setBrandAssets] = useState<Record<string, string>>({});
+  useEffect(() => {
+    fetch("/api/brand-assets").then((response) => response.ok ? response.json() : []).then((rows) => {
+      if (!Array.isArray(rows)) return;
+      setBrandAssets(Object.fromEntries(rows.filter((row) => row.image_url).map((row) => [row.key, row.image_url])));
+    }).catch(() => undefined);
+  }, []);
   const platforms = [
-    { name: "بله", label: "BALE", href: "https://ble.ir/plixo_ir", tone: "bale" },
-    { name: "سروش", label: "Soroush", href: "https://splus.ir/plixo_ir", tone: "soroush" },
-    { name: "ایتا", label: "EITAA", href: "https://eitaa.com/plixo_ir", tone: "eitaa" },
+    { key: "bale", name: "بله", href: "https://ble.ir/plixo_ir", tone: "bale" },
+    { key: "soroush", name: "سروش", href: "https://splus.ir/plixo_ir", tone: "soroush" },
+    { key: "eitaa", name: "ایتا", href: "https://eitaa.com/plixo_ir", tone: "eitaa" },
   ];
   return <section className="hm-social-presence" aria-labelledby="hm-social-title"><div className="container">
     <div className="hm-social-presence-heading"><span className="eyebrow"><span className="eyebrow-mark" /> FIND US ELSEWHERE</span><h2 id="hm-social-title">در این پیام‌رسان‌ها هم <span className="gradient-type">پاسخ‌گوی شما هستیم</span></h2><p>برای ارتباط و پیگیری، حساب رسمی Plixo را در این پیام‌رسان‌ها دنبال کنید.</p></div>
-    <div className="hm-social-presence-grid">{platforms.map((platform) => <a className={"hm-social-presence-card " + platform.tone} href={platform.href} target="_blank" rel="noreferrer" key={platform.tone}><span className="hm-social-presence-mark"><PlatformMark tone={platform.tone} /></span><span><small>{platform.label}</small><b>{platform.name}</b><em>@plixo_ir</em></span><ArrowUpLeft size={18}/></a>)}</div>
+    <div className="hm-social-presence-grid">{platforms.map((platform) => <a className={"hm-social-presence-card " + platform.tone} href={platform.href} target="_blank" rel="noreferrer" key={platform.tone}><span className="hm-social-presence-mark">{brandAssets[platform.key] ? <img src={brandAssets[platform.key]} alt="" /> : <span aria-hidden="true">{platform.name.slice(0,1)}</span>}</span><span><b>{platform.name}</b><em>@plixo_ir</em></span></a>)}</div>
   </div></section>;
 }
 
