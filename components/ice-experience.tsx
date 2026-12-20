@@ -9,7 +9,25 @@ import { Portfolio, AIServiceCards, CreativeServices, Process, FAQ, ProductPromo
 
 export default function IceExperience() {
   const [showMore, setShowMore] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const revealMore = () => setShowMore(true);
+
+  useEffect(() => {
+    let active = true;
+    const minimum = new Promise((resolve) => window.setTimeout(resolve, 1100));
+    const assets = Promise.all([
+      document.fonts?.ready ?? Promise.resolve(),
+      new Promise<void>((resolve) => {
+        if (document.readyState === "complete") return resolve();
+        window.addEventListener("load", () => resolve(), { once: true });
+      }),
+    ]);
+    const safety = new Promise((resolve) => window.setTimeout(resolve, 3200));
+    Promise.race([Promise.all([minimum, assets]), safety]).then(() => {
+      if (active) setIsLoading(false);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const section = new URLSearchParams(window.location.search).get("section");
@@ -32,14 +50,15 @@ export default function IceExperience() {
 
   return (
     <>
+      {isLoading && <div className="plixo-loader" role="status" aria-live="polite"><div className="plixo-loader-mark">✳</div><strong>PLIXO</strong><span>CREATIVE STUDIO</span><i /></div>}
       <Header onReveal={revealMore} />
       <main>
         <Hero />
         <ServiceStrip />
         <WhatWeDo onReveal={revealMore} onToggle={toggleMore} expanded={showMore} />
-        <Portfolio />
         {showMore && (
           <>
+            <Portfolio />
             <AIServiceCards />
             <CreativeServices />
             <Process />
