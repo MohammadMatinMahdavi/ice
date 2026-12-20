@@ -8,12 +8,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const request = (_service: string) => "https://t.me/plixo_ir";
 const aiServices = [
-  { icon: Package, title: "تصاویر محصول با هوش مصنوعی", desc: "تصاویر حرفه‌ای محصول با کیفیت استودیویی، بدون نیاز به عکاسی سنتی.", price: "استعلام قیمت", tag: "AI VISUALS", tone: "violet" },
-  { icon: Video, title: "ویدیو تبلیغاتی و آواتار AI", desc: "ویدیوهای تبلیغاتی و پرزنتورهای هوشمند برای معرفی خدمات و محصولات.", price: "استعلام قیمت", tag: "VIDEO / AVATARS", tone: "pink" },
-  { icon: Aperture, title: "تبلیغات CGI و سه‌بعدی", desc: "انیمیشن و تصاویر سه‌بعدی محصول برای کمپین‌هایی که متوقف‌تان می‌کنند.", price: "استعلام قیمت", tag: "CGI / 3D", tone: "cyan" },
-  { icon: Bot, title: "چت‌بات و ایجنت هوشمند", desc: "پاسخ‌گویی به مشتریان، دریافت سرنخ و رزرو خودکار در تمام ساعات.", price: "استعلام قیمت", tag: "AI AGENTS", tone: "lime" },
-  { icon: Globe, title: "اپلیکیشن و وب‌سایت هوشمند", desc: "ابزارهای اختصاصی، وب‌اپلیکیشن و وب‌سایت متناسب با فرایند کسب‌وکار.", price: "استعلام قیمت", tag: "WEB APPS", tone: "violet" },
-  { icon: Workflow, title: "اتوماسیون هوشمند", desc: "اتصال ابزارها و خودکارسازی سرنخ‌ها، رزروها و جریان‌های کاری.", price: "استعلام قیمت", tag: "AUTOMATION", tone: "cyan" },
+  { icon: Package, title: "تصاویر محصول با هوش مصنوعی", desc: "تصاویر حرفه‌ای محصول با کیفیت استودیویی، بدون نیاز به عکاسی سنتی.", price: "استعلام قیمت", tag: "تصاویر محصول", tone: "violet" },
+  { icon: Video, title: "ویدیو تبلیغاتی و آواتار AI", desc: "ویدیوهای تبلیغاتی و پرزنتورهای هوشمند برای معرفی خدمات و محصولات.", price: "استعلام قیمت", tag: "ویدیو و آواتار", tone: "pink" },
+  { icon: Aperture, title: "تبلیغات CGI و سه‌بعدی", desc: "انیمیشن و تصاویر سه‌بعدی محصول برای کمپین‌هایی که متوقف‌تان می‌کنند.", price: "استعلام قیمت", tag: "تبلیغات سه‌بعدی", tone: "cyan" },
+  { icon: Bot, title: "چت‌بات و ایجنت هوشمند", desc: "پاسخ‌گویی به مشتریان، دریافت سرنخ و رزرو خودکار در تمام ساعات.", price: "استعلام قیمت", tag: "دستیارهای هوشمند", tone: "lime" },
+  { icon: Globe, title: "اپلیکیشن و وب‌سایت هوشمند", desc: "ابزارهای اختصاصی، وب‌اپلیکیشن و وب‌سایت متناسب با فرایند کسب‌وکار.", price: "استعلام قیمت", tag: "وب‌سایت و اپلیکیشن", tone: "violet" },
+  { icon: Workflow, title: "اتوماسیون هوشمند", desc: "اتصال ابزارها و خودکارسازی سرنخ‌ها، رزروها و جریان‌های کاری.", price: "استعلام قیمت", tag: "خودکارسازی", tone: "cyan" },
 ];
 const categories = [
   { icon: Palette, title: "طراحی", items: ["طراحی پست و استوری شبکه‌های اجتماعی", "لوگو و هویت بصری برند", "پرزنتیشن و پروفایل شرکتی", "طراحی چاپ و بسته‌بندی", "طراحی غرفه و نمایشگاه"] },
@@ -39,34 +39,34 @@ const faqs = [
 const fade = { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .55 } };
 
 const portfolioCatalog = [
-  { key: "service-01", title: "طراحی سایت", type: "DESIGN / WEB" },
-  { key: "service-02", title: "طراحی سایت فروشگاهی", type: "E-COMMERCE" },
-  { key: "service-03", title: "طراحی UI و UX", type: "UI / UX" },
-  { key: "service-04", title: "لوگو و هویت بصری", type: "BRAND IDENTITY" },
-  { key: "service-05", title: "طراحی پست و استوری", type: "SOCIAL DESIGN" },
-  { key: "service-06", title: "چاپ و بسته‌بندی", type: "PRINT / PACKAGING" },
-  { key: "service-07", title: "پرزنتیشن شرکتی", type: "PRESENTATION" },
-  { key: "service-08", title: "برنامه‌نویسی اختصاصی", type: "CUSTOM DEVELOPMENT" },
-  { key: "service-09", title: "توسعه وردپرس", type: "WORDPRESS" },
-  { key: "service-10", title: "اپلیکیشن موبایل", type: "MOBILE APP" },
-  { key: "service-11", title: "فروشگاه آنلاین", type: "ONLINE STORE" },
-  { key: "service-12", title: "ربات تلگرام و مینی‌اپ", type: "TELEGRAM / MINI APP" },
-  { key: "service-13", title: "CRM اختصاصی", type: "CUSTOM CRM" },
-  { key: "service-14", title: "n8n و Workflow", type: "WORKFLOW AUTOMATION" },
-  { key: "service-15", title: "ویدیو تبلیغاتی", type: "ADVERTISING VIDEO" },
-  { key: "service-16", title: "ریلز و ویدیو کوتاه", type: "SHORT-FORM VIDEO" },
-  { key: "service-17", title: "موشن گرافیک و CGI", type: "MOTION / CGI" },
-  { key: "service-18", title: "عکاسی و تولید محتوا", type: "PHOTO / CONTENT" },
-  { key: "service-19", title: "مدیریت شبکه‌های اجتماعی", type: "SOCIAL MEDIA" },
-  { key: "service-20", title: "تبلیغات و کمپین دیجیتال", type: "DIGITAL CAMPAIGNS" },
-  { key: "service-21", title: "سئو و استراتژی محتوا", type: "SEO / CONTENT STRATEGY" },
-  { key: "service-22", title: "کپی‌رایتینگ", type: "COPYWRITING" },
-  { key: "service-23", title: "تصاویر محصول با AI", type: "AI PRODUCT VISUALS" },
-  { key: "service-24", title: "ویدیو و آواتار هوشمند", type: "AI VIDEO / AVATAR" },
-  { key: "service-25", title: "چت‌بات و ایجنت هوشمند", type: "AI CHATBOTS" },
-  { key: "service-26", title: "اتوماسیون هوشمند", type: "AI AUTOMATION" },
-  { key: "service-27", title: "ابزارهای اختصاصی AI", type: "CUSTOM AI TOOLS" },
-  { key: "service-28", title: "مشاوره و پیاده‌سازی AI", type: "AI CONSULTING" },
+  { key: "service-01", title: "طراحی سایت", type: "طراحی وب" },
+  { key: "service-02", title: "طراحی سایت فروشگاهی", type: "فروشگاه اینترنتی" },
+  { key: "service-03", title: "طراحی UI و UX", type: "رابط و تجربه کاربری" },
+  { key: "service-04", title: "لوگو و هویت بصری", type: "هویت بصری" },
+  { key: "service-05", title: "طراحی پست و استوری", type: "طراحی شبکه‌های اجتماعی" },
+  { key: "service-06", title: "چاپ و بسته‌بندی", type: "چاپ و بسته‌بندی" },
+  { key: "service-07", title: "پرزنتیشن شرکتی", type: "ارائه شرکتی" },
+  { key: "service-08", title: "برنامه‌نویسی اختصاصی", type: "توسعه اختصاصی" },
+  { key: "service-09", title: "توسعه وردپرس", type: "وردپرس" },
+  { key: "service-10", title: "اپلیکیشن موبایل", type: "اپلیکیشن موبایل" },
+  { key: "service-11", title: "فروشگاه آنلاین", type: "فروشگاه آنلاین" },
+  { key: "service-12", title: "ربات تلگرام و مینی‌اپ", type: "ربات و مینی‌اپ" },
+  { key: "service-13", title: "CRM اختصاصی", type: "مدیریت ارتباط با مشتری" },
+  { key: "service-14", title: "n8n و Workflow", type: "اتوماسیون فرایند" },
+  { key: "service-15", title: "ویدیو تبلیغاتی", type: "ویدیو تبلیغاتی" },
+  { key: "service-16", title: "ریلز و ویدیو کوتاه", type: "ویدیو کوتاه" },
+  { key: "service-17", title: "موشن گرافیک و CGI", type: "موشن و تصاویر سه‌بعدی" },
+  { key: "service-18", title: "عکاسی و تولید محتوا", type: "عکاسی و محتوا" },
+  { key: "service-19", title: "مدیریت شبکه‌های اجتماعی", type: "شبکه‌های اجتماعی" },
+  { key: "service-20", title: "تبلیغات و کمپین دیجیتال", type: "کمپین دیجیتال" },
+  { key: "service-21", title: "سئو و استراتژی محتوا", type: "سئو و استراتژی محتوا" },
+  { key: "service-22", title: "کپی‌رایتینگ", type: "متن تبلیغاتی" },
+  { key: "service-23", title: "تصاویر محصول با AI", type: "تصاویر محصول هوشمند" },
+  { key: "service-24", title: "ویدیو و آواتار هوشمند", type: "ویدیو و آواتار هوشمند" },
+  { key: "service-25", title: "چت‌بات و ایجنت هوشمند", type: "چت‌بات هوشمند" },
+  { key: "service-26", title: "اتوماسیون هوشمند", type: "اتوماسیون هوشمند" },
+  { key: "service-27", title: "ابزارهای اختصاصی AI", type: "ابزارهای هوشمند اختصاصی" },
+  { key: "service-28", title: "مشاوره و پیاده‌سازی AI", type: "مشاوره هوش مصنوعی" },
 ];
 
 export function Portfolio() {
@@ -95,7 +95,7 @@ export function Portfolio() {
 }
 
 export function AIServiceCards() {
-  return <section className="hm-section hm-ai-services" id="ai-services"><div className="container"><div className="hm-section-heading hm-services-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> SERVICES</span><h2>با هوش مصنوعی <span className="gradient-type">چه می‌سازیم؟</span></h2><p>خدمت موردنظر را انتخاب کنید یا نیاز خود را با ما در میان بگذارید.</p></div><span className="hm-price-note">قیمت‌ها پس از بررسی نیاز پروژه اعلام می‌شوند.</span></div><div className="hm-ai-grid">{aiServices.map((service, i) => <motion.article className={"hm-ai-card tone-" + service.tone} key={service.title} {...fade} transition={{ duration: .45, delay: i * .06 }}><div className="hm-ai-card-top"><span><service.icon size={22} /></span><small>{service.tag}</small></div><h3>{service.title}</h3><p>{service.desc}</p><a href={request(service.title)} className="hm-learn-link">درخواست و مشاوره <MoveUpRight size={14} /></a><div className="hm-price-row"><span>{service.price}</span><a href={request(service.title)}>درخواست <ArrowUpLeft size={15} /></a></div></motion.article>)}</div></div></section>;
+  return <section className="hm-section hm-ai-services" id="ai-services"><div className="container"><div className="hm-section-heading hm-services-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> خدمات تخصصی</span><h2>با هوش مصنوعی <span className="gradient-type">چه می‌سازیم؟</span></h2><p>خدمت موردنظر را انتخاب کنید یا نیاز خود را با ما در میان بگذارید.</p></div><span className="hm-price-note">قیمت‌ها پس از بررسی نیاز پروژه اعلام می‌شوند.</span></div><div className="hm-ai-grid">{aiServices.map((service, i) => <motion.article className={"hm-ai-card tone-" + service.tone} key={service.title} {...fade} transition={{ duration: .45, delay: i * .06 }}><div className="hm-ai-card-top"><span><service.icon size={22} /></span><small>{service.tag}</small></div><h3>{service.title}</h3><p>{service.desc}</p><a href={request(service.title)} className="hm-learn-link">درخواست و مشاوره <MoveUpRight size={14} /></a><div className="hm-price-row"><span>{service.price}</span><a href={request(service.title)}>درخواست <ArrowUpLeft size={15} /></a></div></motion.article>)}</div></div></section>;
 }
 
 export function CreativeServices() {
@@ -122,7 +122,7 @@ export function FAQ() {
           <Accordion type="single" collapsible className="hm-faq-list">
             {faqs.map(([q, a], i) => (
               <AccordionItem value={"faq-" + i} key={q} className="hm-faq-item">
-                <AccordionTrigger><span className="hm-faq-number">{String(i + 1).padStart(2,"0")}</span><span className="hm-faq-question">{q}</span></AccordionTrigger>
+                <AccordionTrigger><span className="hm-faq-number"><MessageCircle size={15} /></span><span className="hm-faq-question">{q}</span></AccordionTrigger>
                 <AccordionContent><div className="hm-faq-answer">{a}</div></AccordionContent>
               </AccordionItem>
             ))}
