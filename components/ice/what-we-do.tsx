@@ -82,11 +82,11 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
               <span className="eyebrow-mark" /> WHAT WE CREATE
             </span>
             <h2>
-              از ایده تا <span className="gradient-type">اثرگذاری.</span>
+              از ایده تا <span className="gradient-type">اثرگذاری</span>
             </h2>
           </div>
           <p className="hm-what-intro">
-            چهار مسیر اصلی برای ساختن تجربه‌هایی که برندت را متمایز می‌کنند.
+            چهار مسیر تخصصی برای خلق تجربه‌هایی متمایز و توسعه برند شما.
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
             <span className="hm-reveal-label">
               {expanded
                 ? "بستن جزئیات خدمات و نمونه‌کارها"
-                : "مشاهده نمونه‌کارها، خدمات و قیمت‌ها"}
+                : "مشاهده نمونه‌کارها، خدمات و تعرفه‌ها"}
             </span>
             <span className="hm-reveal-icon">
               <Layers3 size={19} />
@@ -140,7 +140,7 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
           </button>
           <small>
             {expanded
-              ? "تمام بخش‌های پروژه و خدمات نمایش داده شده‌اند."
+              ? "نمونه‌کارها و جزئیات کامل خدمات نمایش داده شده‌اند."
               : "نمونه‌کارها، جزئیات خدمات و راهنمای سفارش در ادامه"}
           </small>
         </div>
