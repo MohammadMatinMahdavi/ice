@@ -56,6 +56,9 @@ export default function IceExperience() {
       }, 220);
     } else {
       setShowMore(false);
+      window.setTimeout(() => {
+        document.querySelector("#services")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
     }
   };
 
