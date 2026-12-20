@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { serviceGroups } from "@/lib/services";
-import { ArrowUpLeft, Menu, X, Sparkles, ChevronDown, Bot } from "lucide-react";
+import { Menu, X, Sparkles, Bot } from "lucide-react";
 
 type HeaderProps = { onReveal?: () => void };
 
@@ -55,7 +55,7 @@ export function Header({ onReveal }: HeaderProps) {
                 onFocus={() => setDesktopMegaOpen(true)}
                 onClick={() => setDesktopMegaOpen((value) => !value)}
               >
-                خدمات <ChevronDown className="nav-services-chevron" size={14} />
+                خدمات 
               </button>
               <AnimatePresence>
               {desktopMegaOpen && (
@@ -66,7 +66,7 @@ export function Header({ onReveal }: HeaderProps) {
                     <h3>خدمات هوشمند، خلاق و اختصاصی</h3>
                     <p>از ایده‌پردازی و طراحی تا توسعه، تولید محتوا و اتوماسیون؛ همه‌چیز برای رشد کسب‌وکار در یک مسیر.</p>
                     <a href="/#contact" onClick={() => setDesktopMegaOpen(false)}>
-                      درخواست مشاوره <ArrowUpLeft size={16} />
+                      درخواست مشاوره 
                     </a>
                     <small>مشاوره اولیه · متناسب با نیاز شما</small>
                   </aside>
@@ -81,7 +81,7 @@ export function Header({ onReveal }: HeaderProps) {
                               <li key={service.slug}>
                                 <Link href={`/services/${service.slug}`} onClick={() => setDesktopMegaOpen(false)}>
                                   <span>{service.title}<small>{group.title}</small></span>
-                                  <ArrowUpLeft size={14} />
+                                  
                                 </Link>
                               </li>
                             ))}
@@ -125,7 +125,7 @@ export function Header({ onReveal }: HeaderProps) {
               onClick={() => setMobileServicesOpen((value) => !value)}
             >
               <span>خدمات</span>
-              <ChevronDown className={mobileServicesOpen ? "is-open" : ""} size={17} />
+              
             </button>
             {mobileServicesOpen && (
               <div className="mobile-services-list">
@@ -136,7 +136,7 @@ export function Header({ onReveal }: HeaderProps) {
                       <b><Icon size={15} />{group.title}</b>
                       {group.services.map((service) => (
                         <Link href={`/services/${service.slug}`} key={service.slug} onClick={() => { setMobileOpen(false); setMobileServicesOpen(false); }}>
-                          {service.title}<ArrowUpLeft size={13} />
+                          {service.title}
                         </Link>
                       ))}
                     </section>
