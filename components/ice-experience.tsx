@@ -15,14 +15,25 @@ export default function IceExperience() {
   useEffect(() => {
     let active = true;
     const minimum = new Promise((resolve) => window.setTimeout(resolve, 1100));
-    const assets = Promise.all([
-      document.fonts?.ready ?? Promise.resolve(),
-      new Promise<void>((resolve) => {
-        if (document.readyState === "complete") return resolve();
-        window.addEventListener("load", () => resolve(), { once: true });
-      }),
-    ]);
-    const safety = new Promise((resolve) => window.setTimeout(resolve, 3200));
+    const serviceImages = fetch("/api/homepage-images")
+      .then((response) => response.ok ? response.json() : [])
+      .then(async (rows) => {
+        if (!Array.isArray(rows)) return;
+        const urls = rows
+          .filter((row) => row.section === "service" && row.image_url)
+          .slice(0, 4)
+          .map((row) => row.image_url as string);
+        await Promise.all(urls.map((url) => new Promise<void>((resolve) => {
+          const image = new window.Image();
+          image.onload = () => resolve();
+          image.onerror = () => resolve();
+          image.src = url;
+          if (image.complete) resolve();
+        })));
+      })
+      .catch(() => undefined);
+    const assets = Promise.all([document.fonts?.ready ?? Promise.resolve(), serviceImages]);
+    const safety = new Promise((resolve) => window.setTimeout(resolve, 3800));
     Promise.race([Promise.all([minimum, assets]), safety]).then(() => {
       if (active) setIsLoading(false);
     });
