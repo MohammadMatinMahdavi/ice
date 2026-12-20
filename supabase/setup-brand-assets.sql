@@ -26,11 +26,11 @@ grant select on public.brand_assets to anon, authenticated;
 -- instagram.svg, telegram.svg, bale.svg, soroush.svg, eitaa.svg
 insert into public.brand_assets (key, title, asset_path, href, handle, sort_order)
 values
-  ('instagram', 'اینستاگرام', 'brand/social/instagram.svg', 'https://www.instagram.com/plixo.ir/', '@plixo.ir', 1),
-  ('telegram', 'تلگرام', 'brand/social/telegram.svg', 'https://t.me/plixo_ir', '@plixo_ir', 2),
-  ('bale', 'بله', 'brand/social/bale.svg', 'https://ble.ir/plixo_ir', '@plixo_ir', 3),
-  ('soroush', 'سروش', 'brand/social/soroush.svg', 'https://splus.ir/plixo_ir', '@plixo_ir', 4),
-  ('eitaa', 'ایتا', 'brand/social/eitaa.svg', 'https://eitaa.com/plixo_ir', '@plixo_ir', 5)
+  ('instagram', 'اینستاگرام', 'brand/social/instagram.png', 'https://www.instagram.com/plixo.ir/', '@plixo.ir', 1),
+  ('telegram', 'تلگرام', 'brand/social/telegram.png', 'https://t.me/plixo_ir', '@plixo_ir', 2),
+  ('bale', 'بله', 'brand/social/bale.png', 'https://ble.ir/plixo_ir', '@plixo_ir', 3),
+  ('soroush', 'سروش', 'brand/social/soroush.png', 'https://splus.ir/plixo_ir', '@plixo_ir', 4),
+  ('eitaa', 'ایتا', 'brand/social/eitaa.png', 'https://eitaa.com/plixo_ir', '@plixo_ir', 5)
 on conflict (key) do update set
   title = excluded.title,
   asset_path = excluded.asset_path,
