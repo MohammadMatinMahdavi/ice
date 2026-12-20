@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpLeft, MoveUpRight, Check, Package, Video, Aperture, Bot, Globe, Workflow, Palette, Clapperboard, Megaphone, ShoppingBag, MessageCircle, Eye } from "lucide-react";
+import { Check, Package, Video, Aperture, Bot, Globe, Workflow, Palette, Clapperboard, Megaphone, ShoppingBag, MessageCircle, Eye } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const request = (_service: string) => "https://t.me/plixo_ir";
@@ -22,9 +22,9 @@ const categories = [
   { icon: ShoppingBag, title: "وب و تجارت الکترونیک", items: ["طراحی وب‌سایت و لندینگ‌پیج", "راه‌اندازی فروشگاه آنلاین", "طراحی UI/UX", "بهینه‌سازی تجربه خرید"] },
 ];
 const steps = [
-  ["01", "نیاز خود را مطرح کنید", "یک پیام کوتاه کافی است تا نیاز و هدف پروژه را بهتر بشناسیم.", "/images/process/01-brief.jpg"],
-  ["02", "با AI و تخصص انسانی می‌سازیم", "درباره محدوده، هزینه و زمان توافق می‌کنیم؛ سپس اجرا را شروع می‌کنیم.", "/images/process/02-creation.jpg"],
-  ["03", "راه‌اندازی و تحویل", "فایل نهایی یا راهکار آماده‌ی استفاده را تحویل خواهید گرفت.", "/images/process/03-delivery.jpg"],
+  { key: "process-01", number: "01", title: "نیاز خود را مطرح کنید", desc: "یک پیام کوتاه کافی است تا نیاز و هدف پروژه را بهتر بشناسیم." },
+  { key: "process-02", number: "02", title: "با AI و تخصص انسانی می‌سازیم", desc: "درباره محدوده، هزینه و زمان توافق می‌کنیم؛ سپس اجرا را شروع می‌کنیم." },
+  { key: "process-03", number: "03", title: "راه‌اندازی و تحویل", desc: "فایل نهایی یا راهکار آماده‌ی استفاده را تحویل خواهید گرفت." },
 ];
 const faqs = [
   ["می‌توانید اپلیکیشن یا چت‌بات اختصاصی بسازید؟", "بله. مسئله‌ی کسب‌وکارت را توضیح بده تا راهکار، زمان‌بندی و برآورد هزینه را پیشنهاد کنیم."],
@@ -91,19 +91,35 @@ export function Portfolio() {
       .catch(() => undefined);
   }, []);
 
-  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> نمونه‌کارهای منتخب</span><h2>پروژه‌های <span className="gradient-type">منتخب</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی <ArrowUpLeft size={15} /></a></div><div className="hm-portfolio-grid">{items.length ? items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.key}><Image src={item.image} alt={item.title} fill sizes="(max-width: 680px) 50vw, (max-width: 1024px) 33vw, 25vw" quality={75} loading="lazy" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><Eye size={17} /></i></div></a>) : <p className="hm-portfolio-note">نمونه‌کارها پس از ثبت تصاویر در فضای Plixo نمایش داده می‌شوند.</p>}</div></div></section>;
+  return <section className="hm-section hm-portfolio" id="portfolio"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> نمونه‌کارهای منتخب</span><h2>پروژه‌های <span className="gradient-type">منتخب</span></h2></div><a href="/#contact" className="text-link">همکاری روی پروژه بعدی </a></div><div className="hm-portfolio-grid">{items.length ? items.map((item) => <a href="/#contact" className="hm-portfolio-item" key={item.key}><Image src={item.image} alt={item.title} fill sizes="(max-width: 680px) 50vw, (max-width: 1024px) 33vw, 25vw" quality={75} loading="lazy" /><div className="hm-portfolio-overlay"><small>{item.type}</small><b>{item.title}</b><i><Eye size={17} /></i></div></a>) : <p className="hm-portfolio-note">نمونه‌کارها پس از ثبت تصاویر در فضای Plixo نمایش داده می‌شوند.</p>}</div></div></section>;
 }
 
 export function AiServiceCards() {
-  return <section className="hm-section hm-ai-services" id="ai-services"><div className="container"><div className="hm-section-heading hm-services-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> خدمات تخصصی</span><h2>با هوش مصنوعی <span className="gradient-type">چه می‌سازیم؟</span></h2><p>خدمت موردنظر را انتخاب کنید یا نیاز خود را با ما در میان بگذارید.</p></div><span className="hm-price-note">قیمت‌ها پس از بررسی نیاز پروژه اعلام می‌شوند.</span></div><div className="hm-ai-grid">{aiServices.map((service, i) => <motion.article className={"hm-ai-card tone-" + service.tone} key={service.title} {...fade} transition={{ duration: .45, delay: i * .06 }}><div className="hm-ai-card-top"><span><service.icon size={22} /></span><small>{service.tag}</small></div><h3>{service.title}</h3><p>{service.desc}</p><a href={request(service.title)} className="hm-learn-link">درخواست و مشاوره <MoveUpRight size={14} /></a><div className="hm-price-row"><span>{service.price}</span><a href={request(service.title)}>درخواست <ArrowUpLeft size={15} /></a></div></motion.article>)}</div></div></section>;
+  return <section className="hm-section hm-ai-services" id="ai-services"><div className="container"><div className="hm-section-heading hm-services-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> خدمات تخصصی</span><h2>با هوش مصنوعی <span className="gradient-type">چه می‌سازیم؟</span></h2><p>خدمت موردنظر را انتخاب کنید یا نیاز خود را با ما در میان بگذارید.</p></div><span className="hm-price-note">قیمت‌ها پس از بررسی نیاز پروژه اعلام می‌شوند.</span></div><div className="hm-ai-grid">{aiServices.map((service, i) => <motion.article className={"hm-ai-card tone-" + service.tone} key={service.title} {...fade} transition={{ duration: .45, delay: i * .06 }}><div className="hm-ai-card-top"><span><service.icon size={22} /></span><small>{service.tag}</small></div><h3>{service.title}</h3><p>{service.desc}</p><a href={request(service.title)} className="hm-learn-link">درخواست و مشاوره </a><div className="hm-price-row"><span>{service.price}</span><a href={request(service.title)}>درخواست </a></div></motion.article>)}</div></div></section>;
 }
 
 export function CreativeServices() {
-  return <section className="hm-section hm-creative-services" id="creative-services"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> خلاقیت و بازاریابی</span><h2>خدمات خلاقانه و تخصصی <span className="gradient-type">برای رشد برند</span></h2><p>خدمات شفاف، قابل سفارش و متناسب با نیاز برند.</p></div></div><div className="hm-category-pricing">{categories.map((category, i) => <article className="hm-price-category" key={category.title}><div className="hm-price-category-head"><span><category.icon size={20} /></span><h3>{category.title}</h3><small>0{i + 1}</small></div><ul>{category.items.map(item => <li key={item}><span>{item}</span><a href={request(item)}>استعلام قیمت <ArrowUpLeft size={13} /></a></li>)}</ul><a className="hm-category-detail" href={request(category.title)}>مشاهده جزئیات <MoveUpRight size={14} /></a></article>)}</div><div className="hm-budget-callout"><div><b>برای انتخاب خدمت مناسب به راهنمایی نیاز دارید؟</b><p>اهداف و بودجه خود را مطرح کنید تا مسیر مناسب را پیشنهاد دهیم.</p></div><a className="button button-primary" href={request("پیشنهاد خدمات و بودجه")}>دریافت پیشنهاد <ArrowUpLeft size={16} /></a></div></div></section>;
+  return <section className="hm-section hm-creative-services" id="creative-services"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> خلاقیت و بازاریابی</span><h2>خدمات خلاقانه و تخصصی <span className="gradient-type">برای رشد برند</span></h2><p>خدمات شفاف، قابل سفارش و متناسب با نیاز برند.</p></div></div><div className="hm-category-pricing">{categories.map((category, i) => <article className="hm-price-category" key={category.title}><div className="hm-price-category-head"><span><category.icon size={20} /></span><h3>{category.title}</h3><small>0{i + 1}</small></div><ul>{category.items.map(item => <li key={item}><span>{item}</span><a href={request(item)}>استعلام قیمت </a></li>)}</ul><a className="hm-category-detail" href={request(category.title)}>مشاهده جزئیات </a></article>)}</div><div className="hm-budget-callout"><div><b>برای انتخاب خدمت مناسب به راهنمایی نیاز دارید؟</b><p>اهداف و بودجه خود را مطرح کنید تا مسیر مناسب را پیشنهاد دهیم.</p></div><a className="button button-primary" href={request("پیشنهاد خدمات و بودجه")}>دریافت پیشنهاد </a></div></div></section>;
 }
 
 export function Process() {
-  return <section className="hm-section hm-process" id="process"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> مراحل همکاری</span><h2>سه مرحله <span className="gradient-type">همکاری</span></h2></div></div><div className="hm-steps">{steps.map(([number, title, desc, image]) => <article className="hm-step hm-step-image" key={number}><Image className="hm-step-image-bg" src={image} alt="" fill sizes="(max-width: 680px) 100vw, 33vw" loading="lazy" quality={72} /><span className="hm-step-number">{number}</span><div className="hm-step-copy"><h3>{title}</h3><p>{desc}</p></div><i><Check size={16} /></i></article>)}</div></div></section>;
+  const [images, setImages] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let active = true;
+    fetch("/api/homepage-images")
+      .then((response) => response.ok ? response.json() : [])
+      .then((rows) => {
+        if (!active || !Array.isArray(rows)) return;
+        const next: Record<string, string> = {};
+        for (const row of rows) {
+          if (row.section === "process" && typeof row.key === "string" && typeof row.image_url === "string") next[row.key] = row.image_url;
+        }
+        setImages(next);
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+  return <section className="hm-section hm-process" id="process"><div className="container"><div className="hm-section-heading"><div><span className="eyebrow"><span className="eyebrow-mark" /> مراحل همکاری</span><h2>سه مرحله <span className="gradient-type">همکاری</span></h2></div></div><div className="hm-steps">{steps.map((step) => <article className="hm-step hm-step-image" key={step.key}>{images[step.key] ? <Image className="hm-step-image-bg" src={images[step.key]} alt={step.title} fill sizes="(max-width: 680px) 100vw, 33vw" loading="lazy" quality={72} /> : <div className="hm-step-image-fallback" aria-hidden="true" />}<span className="hm-step-number">{step.number}</span><div className="hm-step-copy"><h3>{step.title}</h3><p>{step.desc}</p></div><i><Check size={16} /></i></article>)}</div></div></section>;
 }
 
 export function FAQ() {
@@ -134,7 +150,7 @@ export function FAQ() {
 }
 
 export function ProductPromo() {
-  return <section className="hm-product-promo"><div className="container"><div className="hm-product-card"><div className="hm-product-orbit" /><div className="hm-product-copy"><span className="eyebrow"><span className="eyebrow-mark" /> فراتر از خلاقیت</span><h2>یک گام فراتر؛<br /><span className="gradient-type">سیستم‌های هوشمند</span> برای کسب‌وکارها</h2><p>از چت‌بات و ایجنت‌های پاسخ‌گو تا اتوماسیون فرایندها و ابزارهای اختصاصی؛ راهکارهایی که کارهای روزمره را ساده‌تر می‌کنند.</p><a href="/#contact" className="button button-primary">مشاوره راهکار هوشمند <ArrowUpLeft size={16} /></a></div><div className="hm-product-visual"><div className="hm-dashboard"><div className="hm-dashboard-top"><i /><i /><i /><span>سامانه‌های هوشمند پلکسیو</span></div><div className="hm-dashboard-content"><div className="hm-dashboard-stat"><small>مشتریان بالقوه</small><b>+128%</b><span>↗ this month</span></div><div className="hm-dashboard-bars"><i /><i /><i /><i /><i /><i /><i /></div><div className="hm-dashboard-row"><span /><b>دستیار هوشمند</b><em>فعال</em></div><div className="hm-dashboard-row"><span /><b>فرایند کاری</b><em>آماده</em></div></div></div></div></div></div></section>;
+  return <section className="hm-product-promo"><div className="container"><div className="hm-product-card"><div className="hm-product-orbit" /><div className="hm-product-copy"><span className="eyebrow"><span className="eyebrow-mark" /> فراتر از خلاقیت</span><h2>یک گام فراتر؛<br /><span className="gradient-type">سیستم‌های هوشمند</span> برای کسب‌وکارها</h2><p>از چت‌بات و ایجنت‌های پاسخ‌گو تا اتوماسیون فرایندها و ابزارهای اختصاصی؛ راهکارهایی که کارهای روزمره را ساده‌تر می‌کنند.</p><a href="/#contact" className="button button-primary">مشاوره راهکار هوشمند </a></div><div className="hm-product-visual"><div className="hm-dashboard"><div className="hm-dashboard-top"><i /><i /><i /><span>سامانه‌های هوشمند پلکسیو</span></div><div className="hm-dashboard-content"><div className="hm-dashboard-stat"><small>مشتریان بالقوه</small><b>+128%</b><span>↗ this month</span></div><div className="hm-dashboard-bars"><i /><i /><i /><i /><i /><i /><i /></div><div className="hm-dashboard-row"><span /><b>دستیار هوشمند</b><em>فعال</em></div><div className="hm-dashboard-row"><span /><b>فرایند کاری</b><em>آماده</em></div></div></div></div></div></div></section>;
 }
 
 export function SocialPresence() {
@@ -157,7 +173,7 @@ export function SocialPresence() {
 }
 
 export function Contact() {
-  return <section className="hm-final-cta" id="contact"><div className="container"><div className="hm-final-inner"><span className="eyebrow"><span className="eyebrow-mark" /> شروع یک همکاری تازه</span><h2>ترجیح می‌دهید از کجا شروع کنیم؟<br /><span className="gradient-type">گفت‌وگو را آغاز کنیم</span></h2><p>برای دریافت راهکار و برآورد اولیه، کافی است پیام دهید.</p><a href="https://t.me/plixo_ir" target="_blank" rel="noreferrer" className="button button-primary">گفت‌وگو با Plixo <ArrowUpLeft size={17} /></a><small>پاسخ‌گویی از طریق راه ارتباطی ثبت‌شده</small></div></div></section>;
+  return <section className="hm-final-cta" id="contact"><div className="container"><div className="hm-final-inner"><span className="eyebrow"><span className="eyebrow-mark" /> شروع یک همکاری تازه</span><h2>ترجیح می‌دهید از کجا شروع کنیم؟<br /><span className="gradient-type">گفت‌وگو را آغاز کنیم</span></h2><p>برای دریافت راهکار و برآورد اولیه، کافی است پیام دهید.</p><a href="https://t.me/plixo_ir" target="_blank" rel="noreferrer" className="button button-primary">گفت‌وگو با Plixo </a><small>پاسخ‌گویی از طریق راه ارتباطی ثبت‌شده</small></div></div></section>;
 }
 
 export function Footer() {
