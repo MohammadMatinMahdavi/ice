@@ -5,7 +5,7 @@ import { Header } from "@/components/ice/header";
 import { Hero } from "@/components/ice/hero";
 import { ServiceStrip } from "@/components/ice/service-strip";
 import { WhatWeDo } from "@/components/ice/what-we-do";
-import { Portfolio, AIServiceCards, CreativeServices, Process, FAQ, ProductPromo, SocialPresence, Contact, Footer } from "@/components/ice/content-sections";
+import { Portfolio, AiServiceCards, CreativeServices, Process, FAQ, ProductPromo, SocialPresence, Contact, Footer } from "@/components/ice/content-sections";
 
 export default function IceExperience() {
   const [showMore, setShowMore] = useState(false);
