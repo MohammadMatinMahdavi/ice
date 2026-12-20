@@ -1468,3 +1468,16 @@ a:active, button:active { transform:scale(.985); }
 @media(prefers-reduced-motion:reduce) {
   .hm-social-primary-card,.hm-social-primary-card:nth-child(2) { animation:none!important; }
 }
+
+
+/* Immediate feedback while navigating from the services menu */
+.service-navigation-loader{
+  position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 42%,rgba(139,92,246,.16),transparent 42%),rgba(7,7,13,.97);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+.service-navigation-loader strong{color:#f4f1ff;font-size:clamp(15px,2vw,19px);font-weight:750}
+.service-navigation-loader>span:last-child{color:#9994aa;font-size:12px}
+.service-navigation-spinner{width:48px;height:48px;border:2px solid rgba(255,255,255,.1);border-top-color:#a78bfa;border-left-color:#67e8f9;border-radius:50%;animation:service-navigation-spin .8s linear infinite}
+@keyframes service-navigation-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.service-navigation-spinner{animation:none}}
