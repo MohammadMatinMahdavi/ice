@@ -26,10 +26,10 @@ export function Hero() {
     {!reduced && <div className="hm-hero-grid" aria-hidden="true"><i /><i /><i /><i /><i /></div>}
     <div className="container hm-hero-inner">
       <motion.div className="hm-hero-copy hm-hero-copy-centered" initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75, ease: [.22, 1, .36, 1] }}>
-        <span className="eyebrow"><span className="eyebrow-mark" /> PLIXO CREATIVE STUDIO · AI POWERED</span>
+        <span className="eyebrow"><span className="eyebrow-mark" /> PLIXO CREATIVE STUDIO</span>
         <h1>ایده‌های بزرگ،<br /><span className="gradient-type">تجربه‌های ماندگار</span></h1>
         <p className="hm-hero-subtitle">از تصویر و ویدیو تا برندینگ و سیستم‌های هوشمند؛ برای رشد کسب‌وکارت، راه‌حل خلاق می‌سازیم.</p>
-        <div className="hm-hero-capabilities"><span>VISUALS</span><i /> <span>VIDEO</span><i /> <span>BRANDING</span><i /> <span>AI SYSTEMS</span></div>
+        <div className="hm-hero-capabilities"><span>تصویر</span><i /> <span>ویدیو</span><i /> <span>هویت بصری</span><i /> <span>راهکار هوشمند</span></div>
         <div className="hm-social-primary" aria-label="ارتباط با Plixo">
           {channels.map((channel) => <a className={"hm-social-primary-card " + channel.tone} href={channel.href} target="_blank" rel="noreferrer" key={channel.tone}>
             <span className={"hm-social-primary-logo " + channel.tone}>{brandAssets[channel.key] ? <img src={brandAssets[channel.key]} alt="" /> : <span aria-hidden="true">{channel.name.slice(0,1)}</span>}</span>
@@ -41,9 +41,9 @@ export function Hero() {
       </motion.div>
     </div>
     <div className="container hm-hero-bottom">
-      <span><i /> OPEN FOR SELECT PROJECTS</span>
+      <span><i /> پذیرای پروژه‌های منتخب</span>
       <a href="#services">کشف دنیای Plixo <ArrowDownLeft size={14} /></a>
-      <span>CREATIVE × AI × DIGITAL</span>
+      <span>خلاقیت × فناوری × تجربه دیجیتال</span>
     </div>
   </section>;
 }
