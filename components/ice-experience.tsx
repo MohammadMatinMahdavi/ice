@@ -10,6 +10,7 @@ import { Portfolio, AIServiceCards, CreativeServices, Process, FAQ, ProductPromo
 export default function IceExperience() {
   const [showMore, setShowMore] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoaderFading, setIsLoaderFading] = useState(false);
   const revealMore = () => setShowMore(true);
 
   useEffect(() => {
@@ -35,7 +36,10 @@ export default function IceExperience() {
     const assets = Promise.all([document.fonts?.ready ?? Promise.resolve(), serviceImages]);
     const safety = new Promise((resolve) => window.setTimeout(resolve, 3800));
     Promise.race([Promise.all([minimum, assets]), safety]).then(() => {
-      if (active) setIsLoading(false);
+      if (active) {
+        setIsLoaderFading(true);
+        window.setTimeout(() => { if (active) setIsLoading(false); }, 450);
+      }
     });
     return () => { active = false; };
   }, []);
@@ -64,7 +68,7 @@ export default function IceExperience() {
 
   return (
     <>
-      {isLoading && <div className="plixo-loader" role="status" aria-live="polite"><div className="plixo-loader-mark">✳</div><strong>PLIXO</strong><span>CREATIVE STUDIO</span><i /></div>}
+      {isLoading && <div className={"plixo-loader" + (isLoaderFading ? " is-leaving" : "")} role="status" aria-live="polite"><div className="plixo-loader-mark">✳</div><strong>PLIXO</strong><span>CREATIVE STUDIO</span><i /></div>}
       <Header onReveal={revealMore} />
       <main>
         <Hero />
