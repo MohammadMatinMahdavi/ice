@@ -68,7 +68,7 @@ export default function IceExperience() {
 
   return (
     <>
-      {isLoading && <div className={"plixo-loader" + (isLoaderFading ? " is-leaving" : "")} role="status" aria-live="polite"><div className="plixo-loader-mark">✳</div><strong>PLIXO</strong><span>CREATIVE STUDIO</span><i /></div>}
+      {isLoading && <div className={"plixo-loader" + (isLoaderFading ? " is-leaving" : "")} role="status" aria-live="polite"><img className="plixo-loader-mark" src="/api/homepage-images/file/brand/plixo-logo.png" alt="Plixo" width={132} height={132} /><i /></div>}
       <Header onReveal={revealMore} />
       <main>
         <Hero />
