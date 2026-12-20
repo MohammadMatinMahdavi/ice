@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownLeft } from "lucide-react";
 
 const channels = [
   { key: "instagram", name: "اینستاگرام", href: "https://www.instagram.com/plixo.ir/", tone: "instagram", handle: "@plixo.ir" },
@@ -42,7 +41,7 @@ export function Hero() {
     </div>
     <div className="container hm-hero-bottom">
       <span><i /> پذیرای پروژه‌های منتخب</span>
-      <a href="#services">کشف دنیای Plixo <ArrowDownLeft size={14} /></a>
+      <a href="#services">کشف دنیای Plixo </a>
       <span>خلاقیت × فناوری × تجربه دیجیتال</span>
     </div>
   </section>;
