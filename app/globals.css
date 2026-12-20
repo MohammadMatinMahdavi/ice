@@ -1436,3 +1436,11 @@ a:active, button:active { transform:scale(.985); }
 .services-mega-feature{background:linear-gradient(145deg,rgba(139,92,246,.17),rgba(34,211,238,.055) 58%,rgba(255,255,255,.02));border-color:rgba(190,170,255,.14)}
 .services-mega-dismiss-zone{display:none!important}
 @media(prefers-reduced-motion:reduce){.plixo-loader-spinner span{animation:none}}
+
+
+.service-loading{min-height:100vh;padding:150px 0 70px;background:radial-gradient(ellipse at 70% 20%,rgba(139,92,246,.11),transparent 42%),#0a0a0f}
+.service-loading-panel{display:grid;grid-template-columns:1fr 1fr;gap:17px;max-width:1100px;margin:auto;padding:clamp(22px,4vw,48px);border:1px solid rgba(234,234,242,.09);border-radius:24px;background:rgba(255,255,255,.025)}
+.service-loading-line,.service-loading-visual{display:block;border-radius:10px;background:linear-gradient(100deg,rgba(255,255,255,.045) 20%,rgba(255,255,255,.095) 38%,rgba(255,255,255,.045) 60%);background-size:220% 100%;animation:service-skeleton 1.4s ease-in-out infinite}
+.service-loading-short{width:38%;height:13px}.service-loading-title{grid-column:1;width:85%;height:42px}.service-loading-line:not(.service-loading-short):not(.service-loading-title){grid-column:1;height:14px}.service-loading-medium{width:70%}.service-loading-visual{grid-column:2;grid-row:1/5;min-height:290px;border-radius:18px}
+@keyframes service-skeleton{to{background-position-x:-220%}}
+@media(max-width:700px){.service-loading-panel{grid-template-columns:1fr}.service-loading-visual{grid-column:1;grid-row:auto;min-height:210px}}
