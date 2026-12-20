@@ -33,7 +33,14 @@ export default function IceExperience() {
         })));
       })
       .catch(() => undefined);
-    const logoReady = new Promise<void>((resolve) => {\n      const logo = new window.Image();\n      logo.onload = () => resolve();\n      logo.onerror = () => resolve();\n      logo.src = "/api/homepage-images/file/brand/plixo-logo.png";\n      if (logo.complete) resolve();\n    });\n    const assets = Promise.all([document.fonts?.ready ?? Promise.resolve(), serviceImages, logoReady]);
+    const logoReady = new Promise<void>((resolve) => {
+      const logo = new window.Image();
+      logo.onload = () => resolve();
+      logo.onerror = () => resolve();
+      logo.src = "/api/homepage-images/file/brand/plixo-logo.png";
+      if (logo.complete) resolve();
+    });
+    const assets = Promise.all([document.fonts?.ready ?? Promise.resolve(), serviceImages, logoReady]);
     const safety = new Promise((resolve) => window.setTimeout(resolve, 3800));
     Promise.race([Promise.all([minimum, assets]), safety]).then(() => {
       if (active) {
