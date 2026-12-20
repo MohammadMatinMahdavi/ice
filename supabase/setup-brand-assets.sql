@@ -23,7 +23,7 @@ grant usage on schema public to anon, authenticated;
 grant select on public.brand_assets to anon, authenticated;
 
 -- Upload the five image files to Storage > plixo-images > brand/social/
--- instagram.svg, telegram.svg, bale.svg, soroush.svg, eitaa.svg
+-- instagram.png, telegram.png, bale.png, soroush.png, eitaa.png
 insert into public.brand_assets (key, title, asset_path, href, handle, sort_order)
 values
   ('instagram', 'اینستاگرام', 'brand/social/instagram.png', 'https://www.instagram.com/plixo.ir/', '@plixo.ir', 1),
