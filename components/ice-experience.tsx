@@ -75,13 +75,13 @@ export default function IceExperience() {
         <ServiceStrip />
         <WhatWeDo onReveal={revealMore} onToggle={toggleMore} expanded={showMore} />
         {showMore && (
-          <>
+          <div className="hm-expanded-content">
             <Portfolio />
             <AIServiceCards />
             <CreativeServices />
             <Process />
             <FAQ />
-          </>
+          </div>
         )}
         <ProductPromo />
         <SocialPresence />
