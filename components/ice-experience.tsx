@@ -15,39 +15,52 @@ export default function IceExperience() {
 
   useEffect(() => {
     let active = true;
-    const minimum = new Promise((resolve) => window.setTimeout(resolve, 1100));
-    const serviceImages = fetch("/api/homepage-images")
-      .then((response) => response.ok ? response.json() : [])
-      .then(async (rows) => {
-        if (!Array.isArray(rows)) return;
-        const urls = rows
-          .filter((row) => row.section === "service" && row.image_url)
-          .slice(0, 4)
-          .map((row) => row.image_url as string);
-        await Promise.all(urls.map((url) => new Promise<void>((resolve) => {
-          const image = new window.Image();
-          image.onload = () => resolve();
-          image.onerror = () => resolve();
-          image.src = url;
-          if (image.complete) resolve();
-        })));
-      })
-      .catch(() => undefined);
-    const logoReady = new Promise<void>((resolve) => {
-      const logo = new window.Image();
-      logo.onload = () => resolve();
-      logo.onerror = () => resolve();
-      logo.src = "/api/homepage-images/file/brand/plixo-logo.png";
-      if (logo.complete) resolve();
+    const loadImage = (url: string, retries = 2): Promise<void> => new Promise((resolve) => {
+      const attempt = (remaining: number) => {
+        const image = new window.Image();
+        image.decoding = "async";
+        image.onload = () => {
+          if (typeof image.decode === "function") {
+            image.decode().catch(() => undefined).finally(resolve);
+          } else resolve();
+        };
+        image.onerror = () => {
+          if (remaining > 0) window.setTimeout(() => attempt(remaining - 1), 350);
+          else resolve();
+        };
+        image.src = url;
+        if (image.complete && image.naturalWidth > 0) resolve();
+      };
+      attempt(retries);
     });
-    const assets = Promise.all([document.fonts?.ready ?? Promise.resolve(), serviceImages, logoReady]);
-    const safety = new Promise((resolve) => window.setTimeout(resolve, 3800));
-    Promise.race([Promise.all([minimum, assets]), safety]).then(() => {
-      if (active) {
-        setIsLoaderFading(true);
-        window.setTimeout(() => { if (active) setIsLoading(false); }, 450);
+    const loadAllImages = async () => {
+      const [homepageResponse, brandResponse] = await Promise.all([
+        fetch("/api/homepage-images").catch(() => null),
+        fetch("/api/brand-assets").catch(() => null),
+      ]);
+      const homepageRows = homepageResponse?.ok ? await homepageResponse.json().catch(() => []) : [];
+      const brandRows = brandResponse?.ok ? await brandResponse.json().catch(() => []) : [];
+      const urls = [
+        ...(Array.isArray(homepageRows) ? homepageRows.map((row) => row.image_url) : []),
+        ...(Array.isArray(brandRows) ? brandRows.map((row) => row.image_url) : []),
+      ].filter((url): url is string => typeof url === "string" && url.length > 0);
+      // A small concurrency limit avoids a burst of simultaneous image requests.
+      for (let index = 0; index < urls.length; index += 4) {
+        await Promise.all(urls.slice(index, index + 4).map((url) => loadImage(url)));
       }
-    });
+    };
+    const minimum = new Promise((resolve) => window.setTimeout(resolve, 650));
+    Promise.all([minimum, document.fonts?.ready ?? Promise.resolve(), loadAllImages()])
+      .then(() => {
+        if (!active) return;
+        setIsLoaderFading(true);
+        window.setTimeout(() => { if (active) setIsLoading(false); }, 320);
+      })
+      .catch(() => {
+        if (!active) return;
+        setIsLoaderFading(true);
+        window.setTimeout(() => { if (active) setIsLoading(false); }, 320);
+      });
     return () => { active = false; };
   }, []);
 
@@ -75,7 +88,7 @@ export default function IceExperience() {
 
   return (
     <>
-      {isLoading && <div className={"plixo-loader" + (isLoaderFading ? " is-leaving" : "")} role="status" aria-live="polite"><div className="plixo-loader-brand"><img className="plixo-loader-mark" src="/api/homepage-images/file/brand/plixo-logo.png" alt="Plixo" width={132} height={132} /></div><strong>PLIXO</strong><span>CREATIVE STUDIO</span><i /></div>}
+      {isLoading && <div className={"plixo-loader" + (isLoaderFading ? " is-leaving" : "")} role="status" aria-live="polite"><div className="plixo-loader-spinner" aria-hidden="true"><span /><span /><span /></div><strong>در حال آماده‌سازی تجربه شما</strong><span>لطفاً چند لحظه شکیبا باشید</span><i /></div>}
       <Header onReveal={revealMore} />
       <main>
         <Hero />
