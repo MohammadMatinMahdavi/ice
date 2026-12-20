@@ -35,7 +35,7 @@ export function Header({ onReveal }: HeaderProps) {
       <div className="container">
         <div className="nav-shell">
           <a href="/#home" className="brand-lockup" aria-label="Plixo Creative Studio">
-            <span className="brand-symbol">✳</span>
+            <img className="brand-logo" src="/api/homepage-images/file/brand/plixo-logo.png" alt="" width={42} height={42} />
             <span>PLIXO<small>CREATIVE STUDIO</small></span>
           </a>
 
