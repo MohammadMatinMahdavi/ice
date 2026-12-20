@@ -1404,3 +1404,35 @@ a:active, button:active { transform:scale(.985); }
 @keyframes plixo-loader-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:760px){.hm-faq-layout{grid-template-columns:1fr;gap:22px}.hm-faq-intro{position:relative;top:auto}.hm-faq-content{padding:15px;border-radius:19px}.hm-faq-item button{padding:12px;min-height:60px}.hm-faq-item [data-radix-accordion-content]{padding:0 54px 15px 12px}}
 @media(prefers-reduced-motion:reduce){.plixo-loader-brand,.hm-faq-item,.services-mega{animation:none!important;transition:none!important}}
+
+
+/* Lightweight, content-aware first-load screen */
+.plixo-loader{gap:12px;background:radial-gradient(ellipse at 50% 45%,rgba(139,92,246,.11),transparent 42%),#09090f;transition:opacity .32s ease,visibility .32s ease}
+.plixo-loader-spinner{position:relative;width:58px;height:58px;margin-bottom:12px}
+.plixo-loader-spinner span{position:absolute;inset:0;border:2px solid transparent;border-top-color:var(--violet);border-right-color:rgba(34,211,238,.65);border-radius:50%;animation:plixo-spinner 1s linear infinite}
+.plixo-loader-spinner span:nth-child(2){inset:8px;border-top-color:var(--cyan);border-right-color:transparent;animation-duration:1.45s;animation-direction:reverse}
+.plixo-loader-spinner span:nth-child(3){inset:17px;border-top-color:#c4b5fd;border-right-color:transparent;animation-duration:1.8s}
+.plixo-loader strong{font-size:14px;letter-spacing:0;font-weight:700}
+.plixo-loader>span{font-size:11px;letter-spacing:0;color:#9692a5}
+.plixo-loader i{width:120px;height:2px;margin-top:8px}
+@keyframes plixo-spinner{to{transform:rotate(360deg)}}
+.hm-service-strip-premium .hm-service-track{animation-duration:38s!important}
+.hm-service-strip-premium .hm-service-track span{font-size:12px;letter-spacing:0;gap:25px}
+.hm-service-strip-premium .hm-service-group{gap:25px}
+.hm-service-strip-premium .hm-service-track b{color:#a78bfa}
+.hm-social-primary-logo img,.hm-social-presence-mark img{width:100%;height:100%;object-fit:contain;padding:7px;border-radius:inherit}
+.hm-social-primary-logo{overflow:hidden}
+.hm-social-primary-logo>span,.hm-social-presence-mark>span{font-size:18px;font-weight:800}
+.hm-faq-content{background:transparent;border:0;box-shadow:none;padding:0}
+.hm-faq-content-heading{margin-bottom:18px}
+.hm-faq-list{gap:12px}
+.hm-faq-item{border-radius:12px;background:#14131c;border-color:rgba(234,234,242,.09);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.hm-faq-item[data-state=open]{background:#171522;border-color:rgba(139,92,246,.3);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.hm-faq-item button{min-height:68px;padding:16px 19px}
+.hm-faq-number{border-radius:8px;background:rgba(255,255,255,.055);color:#aaa2bd}
+.hm-faq-item [data-radix-accordion-content]{padding:0 66px 18px 20px}
+.hm-portfolio-overlay i{border-radius:10px;background:rgba(12,11,18,.48);backdrop-filter:blur(8px)}
+.services-mega{background:linear-gradient(145deg,rgba(18,16,29,.985),rgba(9,12,20,.985));border-color:rgba(139,92,246,.32);box-shadow:0 30px 90px rgba(0,0,0,.72),0 0 42px rgba(139,92,246,.12)}
+.services-mega-feature{background:linear-gradient(145deg,rgba(139,92,246,.17),rgba(34,211,238,.055) 58%,rgba(255,255,255,.02));border-color:rgba(190,170,255,.14)}
+.services-mega-dismiss-zone{display:none!important}
+@media(prefers-reduced-motion:reduce){.plixo-loader-spinner span{animation:none}}
