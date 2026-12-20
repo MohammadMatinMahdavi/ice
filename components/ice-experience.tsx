@@ -97,7 +97,7 @@ export default function IceExperience() {
         {showMore && (
           <div className="hm-expanded-content">
             <Portfolio />
-            <AIServiceCards />
+            <AiServiceCards />
             <CreativeServices />
             <Process />
             <FAQ />
