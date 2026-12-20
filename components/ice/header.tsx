@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { serviceGroups } from "@/lib/services";
 import { ArrowUpLeft, Menu, X, Sparkles, ChevronDown, Bot } from "lucide-react";
@@ -52,8 +53,9 @@ export function Header({ onReveal }: HeaderProps) {
               >
                 خدمات <ChevronDown className="nav-services-chevron" size={14} />
               </button>
+              <AnimatePresence>
               {desktopMegaOpen && (
-                <div className="services-mega">
+                <motion.div className="services-mega" initial={{ opacity: 0, y: -10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: .985 }} transition={{ duration: .24, ease: [.22, 1, .36, 1] }}>
                   <aside className="services-mega-feature">
                     <span className="services-feature-tag"><Sparkles size={13} /> PLIXO / SERVICES</span>
                     <div className="services-feature-icon"><Bot size={27} /></div>
@@ -84,8 +86,9 @@ export function Header({ onReveal }: HeaderProps) {
                       );
                     })}
                   </div>
-                </div>
+                </motion.div>
               )}
+              </AnimatePresence>
             </div>
             <a href="/#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
             <a href="/#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
