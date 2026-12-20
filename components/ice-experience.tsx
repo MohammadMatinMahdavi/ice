@@ -33,7 +33,7 @@ export default function IceExperience() {
         })));
       })
       .catch(() => undefined);
-    const assets = Promise.all([document.fonts?.ready ?? Promise.resolve(), serviceImages]);
+    const logoReady = new Promise<void>((resolve) => {\n      const logo = new window.Image();\n      logo.onload = () => resolve();\n      logo.onerror = () => resolve();\n      logo.src = "/api/homepage-images/file/brand/plixo-logo.png";\n      if (logo.complete) resolve();\n    });\n    const assets = Promise.all([document.fonts?.ready ?? Promise.resolve(), serviceImages, logoReady]);
     const safety = new Promise((resolve) => window.setTimeout(resolve, 3800));
     Promise.race([Promise.all([minimum, assets]), safety]).then(() => {
       if (active) {
@@ -68,7 +68,7 @@ export default function IceExperience() {
 
   return (
     <>
-      {isLoading && <div className={"plixo-loader" + (isLoaderFading ? " is-leaving" : "")} role="status" aria-live="polite"><img className="plixo-loader-mark" src="/api/homepage-images/file/brand/plixo-logo.png" alt="Plixo" width={132} height={132} /><i /></div>}
+      {isLoading && <div className={"plixo-loader" + (isLoaderFading ? " is-leaving" : "")} role="status" aria-live="polite"><div className="plixo-loader-brand"><img className="plixo-loader-mark" src="/api/homepage-images/file/brand/plixo-logo.png" alt="Plixo" width={132} height={132} /></div><strong>PLIXO</strong><span>CREATIVE STUDIO</span><i /></div>}
       <Header onReveal={revealMore} />
       <main>
         <Hero />
