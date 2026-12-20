@@ -1,80 +1,89 @@
 
 "use client";
 
-import { useState } from "react";
-import {
-  ArrowUpLeft,
-  Menu,
-  X,
-  Palette,
-  Clapperboard,
-  Code2,
-  Bot,
-  Sparkles,
-  ChevronDown,
-} from "lucide-react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { serviceGroups } from "@/lib/services";
+import { Menu, X, Sparkles, Bot } from "lucide-react";
 
-type HeaderProps = { onReveal: () => void };
+type HeaderProps = { onReveal?: () => void };
 
-const groups = [
-  { title: "طراحی و هویت بصری", icon: Palette, items: ["طراحی سایت", "طراحی سایت فروشگاهی", "طراحی UI و UX", "لوگو و هویت بصری", "طراحی پست و استوری", "چاپ و بسته‌بندی", "پرزنتیشن شرکتی"] },
-  { title: "توسعه و فناوری", icon: Code2, items: ["برنامه‌نویسی اختصاصی", "توسعه وردپرس", "اپلیکیشن موبایل", "فروشگاه آنلاین", "ربات تلگرام و مینی‌اپ", "CRM اختصاصی", "n8n و Workflow"] },
-  { title: "محتوا، ویدیو و رشد", icon: Clapperboard, items: ["ویدیو تبلیغاتی", "ریلز و ویدیو کوتاه", "موشن گرافیک و CGI", "عکاسی و تولید محتوا", "مدیریت شبکه‌های اجتماعی", "تبلیغات و کمپین دیجیتال", "سئو و استراتژی محتوا", "کپی‌رایتینگ"] },
-  { title: "هوش مصنوعی و اتوماسیون", icon: Bot, items: ["تصاویر محصول با AI", "ویدیو و آواتار هوشمند", "چت‌بات و ایجنت هوشمند", "اتوماسیون هوشمند", "ابزارهای اختصاصی AI", "مشاوره و پیاده‌سازی AI"] },
-];
+const groups = serviceGroups;
 
 export function Header({ onReveal }: HeaderProps) {
+  const router = useRouter();
+  const [navigatingService, setNavigatingService] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopMegaOpen, setDesktopMegaOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const megaCloseTimer = useRef<number | null>(null);
+  const openMega = () => { if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current); setDesktopMegaOpen(true); };
+  const scheduleMegaClose = () => { if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current); megaCloseTimer.current = window.setTimeout(() => setDesktopMegaOpen(false), 260); };
+  const navigateToService = (slug: string, title: string) => {
+    setNavigatingService(title);
+    setDesktopMegaOpen(false);
+    setMobileOpen(false);
+    setMobileServicesOpen(false);
+    router.push(`/services/${slug}`);
+  };
 
   const go = (selector: string) => {
     setMobileOpen(false);
     setMobileServicesOpen(false);
     setDesktopMegaOpen(false);
-    onReveal();
+    if (window.location.pathname !== "/") {
+      window.location.href = `/?section=${encodeURIComponent(selector.replace("#", ""))}${selector}`;
+      return;
+    }
+    onReveal?.();
     window.setTimeout(() => {
       document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 180);
   };
 
-  const target = (service: string) =>
-    /AI|هوشمند|چت‌بات|اتوماسیون|ربات|CRM|n8n/.test(service)
-      ? "#ai-services"
-      : "#creative-services";
-
   return (
     <header className="site-header">
       <div className="container">
+        {navigatingService && (
+          <div className="service-navigation-loader" role="status" aria-live="polite">
+            <span className="service-navigation-spinner" aria-hidden="true" />
+            <strong>در حال ورود به {navigatingService}</strong>
+            <span>لطفاً چند لحظه صبر کنید</span>
+          </div>
+        )}
         <div className="nav-shell">
-          <a href="#home" className="brand-lockup" aria-label="Plixo Creative Studio">
-            <span className="brand-symbol">✳</span>
+          <a href="/#home" className="brand-lockup" aria-label="Plixo Creative Studio">
+            <img className="brand-logo" src="/api/homepage-images/file/brand/plixo-logo.png" alt="" width={42} height={42} />
             <span>PLIXO<small>CREATIVE STUDIO</small></span>
           </a>
 
           <nav className="desktop-nav" aria-label="منوی اصلی">
-            <a href="#home">خانه</a>
+            <a href="/#home">خانه</a>
             <div className={"nav-services-wrap" + (desktopMegaOpen ? " is-open" : "")}>
               <button
                 type="button"
                 className="nav-services-trigger"
                 aria-expanded={desktopMegaOpen}
                 aria-haspopup="true"
-                onMouseEnter={() => setDesktopMegaOpen(true)}
+                onMouseEnter={openMega}
+                onMouseLeave={scheduleMegaClose}
                 onFocus={() => setDesktopMegaOpen(true)}
                 onClick={() => setDesktopMegaOpen((value) => !value)}
               >
-                خدمات <ChevronDown className="nav-services-chevron" size={14} />
+                خدمات 
               </button>
+              <AnimatePresence>
               {desktopMegaOpen && (
-                <div className="services-mega">
+                <motion.div onMouseEnter={openMega} onMouseLeave={scheduleMegaClose} className="services-mega" initial={{ opacity: 0, y: -14, scale: .985, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, y: -9, scale: .99, filter: "blur(3px)" }} transition={{ duration: .42, ease: [.22, 1, .36, 1] }}>
                   <aside className="services-mega-feature">
                     <span className="services-feature-tag"><Sparkles size={13} /> PLIXO / SERVICES</span>
                     <div className="services-feature-icon"><Bot size={27} /></div>
                     <h3>خدمات هوشمند، خلاق و اختصاصی</h3>
                     <p>از ایده‌پردازی و طراحی تا توسعه، تولید محتوا و اتوماسیون؛ همه‌چیز برای رشد کسب‌وکار در یک مسیر.</p>
-                    <a href="#contact" onClick={() => setDesktopMegaOpen(false)}>
-                      درخواست مشاوره <ArrowUpLeft size={16} />
+                    <a href="/#contact" onClick={() => setDesktopMegaOpen(false)}>
+                      درخواست مشاوره 
                     </a>
                     <small>مشاوره اولیه · متناسب با نیاز شما</small>
                   </aside>
@@ -85,12 +94,12 @@ export function Header({ onReveal }: HeaderProps) {
                         <section className="services-mega-group" key={group.title}>
                           <h4><Icon size={17} />{group.title}</h4>
                           <ul>
-                            {group.items.map((service) => (
-                              <li key={service}>
-                                <button type="button" onClick={() => go(target(service))}>
-                                  <span>{service}<small>{group.title}</small></span>
-                                  <ArrowUpLeft size={14} />
-                                </button>
+                            {group.services.map((service) => (
+                              <li key={service.slug}>
+                                <Link href={`/services/${service.slug}`} onClick={(event) => { event.preventDefault(); navigateToService(service.slug, service.title); }}>
+                                  <span>{service.title}<small>{group.title}</small></span>
+                                  
+                                </Link>
                               </li>
                             ))}
                           </ul>
@@ -98,16 +107,17 @@ export function Header({ onReveal }: HeaderProps) {
                       );
                     })}
                   </div>
-                </div>
+                </motion.div>
               )}
+              </AnimatePresence>
             </div>
-            <a href="#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
-            <a href="#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
-            <a href="#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
+            <a href="/#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
+            <a href="/#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
+            <a href="/#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
           </nav>
 
-          <a href="#contact" className="button button-primary nav-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
-            شروع پروژه <ArrowUpLeft size={16} />
+          <a href="/#contact" className="button button-primary nav-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
+            شروع پروژه
           </a>
 
           <button
@@ -121,9 +131,10 @@ export function Header({ onReveal }: HeaderProps) {
           </button>
         </div>
 
+        <AnimatePresence>
         {mobileOpen && (
-          <nav className="mobile-nav" aria-label="منوی موبایل">
-            <a href="#home" onClick={() => setMobileOpen(false)}>خانه</a>
+          <motion.nav className="mobile-nav" aria-label="منوی موبایل" initial={{ opacity: 0, y: -8, height: 0 }} animate={{ opacity: 1, y: 0, height: "auto" }} exit={{ opacity: 0, y: -8, height: 0 }} transition={{ duration: .22, ease: [.22, 1, .36, 1] }}>
+            <a href="/#home" onClick={() => setMobileOpen(false)}>خانه</a>
             <button
               className="mobile-services-trigger"
               type="button"
@@ -131,7 +142,7 @@ export function Header({ onReveal }: HeaderProps) {
               onClick={() => setMobileServicesOpen((value) => !value)}
             >
               <span>خدمات</span>
-              <ChevronDown className={mobileServicesOpen ? "is-open" : ""} size={17} />
+              
             </button>
             {mobileServicesOpen && (
               <div className="mobile-services-list">
@@ -140,33 +151,27 @@ export function Header({ onReveal }: HeaderProps) {
                   return (
                     <section key={group.title}>
                       <b><Icon size={15} />{group.title}</b>
-                      {group.items.map((service) => (
-                        <button type="button" key={service} onClick={() => go(target(service))}>
-                          {service}<ArrowUpLeft size={13} />
-                        </button>
+                      {group.services.map((service) => (
+                        <Link href={`/services/${service.slug}`} key={service.slug} onClick={(event) => { event.preventDefault(); navigateToService(service.slug, service.title); }}>
+                          {service.title}
+                        </Link>
                       ))}
                     </section>
                   );
                 })}
               </div>
             )}
-            <a href="#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
-            <a href="#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
-            <a href="#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
-            <a href="#contact" className="mobile-project-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
-              شروع پروژه <ArrowUpLeft size={16} />
+            <a href="/#portfolio" onClick={(event) => { event.preventDefault(); go("#portfolio"); }}>نمونه‌کارها</a>
+            <a href="/#faq" onClick={(event) => { event.preventDefault(); go("#faq"); }}>سؤالات</a>
+            <a href="/#contact" onClick={(event) => { event.preventDefault(); go("#contact"); }}>تماس</a>
+            <a href="/#contact" className="mobile-project-cta" onClick={(event) => { event.preventDefault(); go("#contact"); }}>
+              شروع پروژه
             </a>
-          </nav>
+          </motion.nav>
         )}
+        </AnimatePresence>
       </div>
 
-      {desktopMegaOpen && (
-        <div
-          className="services-mega-dismiss-zone"
-          aria-hidden="true"
-          onMouseEnter={() => setDesktopMegaOpen(false)}
-        />
-      )}
     </header>
   );
 }

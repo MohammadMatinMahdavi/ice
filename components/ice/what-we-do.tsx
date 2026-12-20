@@ -1,45 +1,64 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Plus, Bot, Clapperboard, Code2, Layers3 } from "lucide-react";
 
 type Props = { onReveal: () => void; onToggle: () => void; expanded: boolean };
 
 const cards = [
   {
+    key: "programming",
     title: "برنامه‌نویسی",
     sub: "IOS · ANDROID · BOTS",
     icon: Code2,
     tone: "violet",
-    image: "/images/services/01-programming.jpg",
     href: "#creative-services",
   },
   {
+    key: "ai-content",
     title: "تولید محتوای هوش مصنوعی",
     sub: "ADS · MOTION · CGI",
     icon: Clapperboard,
     tone: "pink",
-    image: "/images/services/02-ai-content.jpg",
     href: "#ai-services",
   },
   {
+    key: "web-development",
     title: "طراحی و توسعه وب",
     sub: "SHOPPING · LANDING · REDESIGN",
     icon: Code2,
     tone: "cyan",
-    image: "/images/services/03-web-development.jpg",
     href: "#creative-services",
   },
   {
+    key: "smart-solutions",
     title: "راهکارهای هوشمند",
     sub: "CHATBOTS · APPS · AUTOMATION",
     icon: Bot,
     tone: "lime",
-    image: "/images/services/04-smart-solutions.jpg",
     href: "#ai-services",
   },
 ];
 
 export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
+  const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    fetch("/api/homepage-images")
+      .then((response) => response.ok ? response.json() : [])
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        const next: Record<string, string> = {};
+        for (const row of rows) {
+          if (row.section === "service" && row.key && row.image_url) {
+            next[row.key] = row.image_url;
+          }
+        }
+        if (Object.keys(next).length) setImageUrls(next);
+      })
+      .catch(() => undefined);
+  }, []);
+
   const revealAndGo = (href: string) => {
     onReveal();
     window.setTimeout(
@@ -60,14 +79,14 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
         <div className="hm-section-heading">
           <div>
             <span className="eyebrow">
-              <span className="eyebrow-mark" /> WHAT WE CREATE
+              <span className="eyebrow-mark" /> آنچه خلق می‌کنیم
             </span>
             <h2>
-              از ایده تا <span className="gradient-type">اثرگذاری.</span>
+              از ایده تا <span className="gradient-type">اثرگذاری</span>
             </h2>
           </div>
           <p className="hm-what-intro">
-            چهار مسیر اصلی برای ساختن تجربه‌هایی که برندت را متمایز می‌کنند.
+            چهار مسیر تخصصی برای خلق تجربه‌هایی متمایز و توسعه برند شما.
           </p>
         </div>
 
@@ -84,8 +103,8 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
             >
               <img
                 className="hm-category-card-image"
-                src={card.image}
-                alt=""
+                src={imageUrls[card.key]}
+                alt={card.title}
                 loading="lazy"
               />
               <span className="hm-category-card-shade" aria-hidden="true" />
@@ -113,7 +132,7 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
             <span className="hm-reveal-label">
               {expanded
                 ? "بستن جزئیات خدمات و نمونه‌کارها"
-                : "مشاهده نمونه‌کارها، خدمات و قیمت‌ها"}
+                : "مشاهده نمونه‌کارها، خدمات و تعرفه‌ها"}
             </span>
             <span className="hm-reveal-icon">
               <Layers3 size={19} />
@@ -121,7 +140,7 @@ export function WhatWeDo({ onReveal, onToggle, expanded }: Props) {
           </button>
           <small>
             {expanded
-              ? "تمام بخش‌های پروژه و خدمات نمایش داده شده‌اند."
+              ? "نمونه‌کارها و جزئیات کامل خدمات نمایش داده شده‌اند."
               : "نمونه‌کارها، جزئیات خدمات و راهنمای سفارش در ادامه"}
           </small>
         </div>
