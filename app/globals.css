@@ -1365,3 +1365,10 @@ body {
 a, button { -webkit-tap-highlight-color:transparent; }
 a:active, button:active { transform:scale(.985); }
 .hm-expanded-content > section { animation:plixo-section-in .58s var(--ease-premium) both; }
+
+
+/* Shared Plixo brand mark */
+.brand-logo{display:block;width:42px;height:42px;object-fit:contain;border-radius:11px;filter:drop-shadow(0 0 12px rgba(0,153,255,.2)) drop-shadow(0 0 10px rgba(168,55,255,.18));transition:transform .3s ease,filter .3s ease}
+.brand-lockup:hover .brand-logo{transform:scale(1.06);filter:drop-shadow(0 0 16px rgba(0,153,255,.32)) drop-shadow(0 0 14px rgba(168,55,255,.3))}
+.plixo-loader-mark{display:block;width:132px;height:132px;object-fit:contain;margin:0 0 8px;border:0!important;border-radius:0!important;box-shadow:none!important;animation:plixo-mark-pulse 1.8s ease-in-out infinite}
+@media(max-width:680px){.brand-logo{width:36px;height:36px}}
