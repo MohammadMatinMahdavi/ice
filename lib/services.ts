@@ -1,9 +1,14 @@
 import { Bot, Clapperboard, Code2, Palette } from "lucide-react";
 
+export type ServiceTone = "violet" | "cyan" | "pink" | "mint";
+
 export type Service = {
   slug: string;
   title: string;
   group: string;
+  groupSlug: string;
+  groupTitleEn: string;
+  tone: ServiceTone;
   tag: string;
   summary: string;
   description: string;
@@ -15,7 +20,14 @@ export type Service = {
 
 export const serviceGroups = [
   {
+    slug: "design",
     title: "طراحی و هویت بصری",
+    titleEn: "DESIGN & IDENTITY",
+    tone: "violet" as ServiceTone,
+    tagline: "زبان بصری برند",
+    description: "وب‌سایت، رابط کاربری، لوگو و هویت بصری؛ زبان برند شما را از اولین نگاه تا آخرین تعامل، منسجم و به‌یادماندنی می‌سازیم.",
+    imageKey: "web-development",
+    fallbackImage: "/media/design.webp",
     icon: Palette,
     image: "/api/homepage-images/file/services/03-web-development.jpg",
     services: [
@@ -29,7 +41,14 @@ export const serviceGroups = [
     ]
   },
   {
+    slug: "development",
     title: "توسعه و فناوری",
+    titleEn: "ENGINEERING & TECHNOLOGY",
+    tone: "cyan" as ServiceTone,
+    tagline: "زیرساخت‌های مقیاس‌پذیر",
+    description: "وب‌اپلیکیشن، اپلیکیشن موبایل، فروشگاه آنلاین و ابزارهای اختصاصی؛ فناوری‌ای دقیق، امن و آماده رشد برای کسب‌وکار شما.",
+    imageKey: "programming",
+    fallbackImage: "/media/development.webp",
     icon: Code2,
     image: "/api/homepage-images/file/services/01-programming.jpg",
     services: [
@@ -43,7 +62,14 @@ export const serviceGroups = [
     ]
   },
   {
+    slug: "content",
     title: "محتوا، ویدیو و رشد",
+    titleEn: "CONTENT, VIDEO & GROWTH",
+    tone: "pink" as ServiceTone,
+    tagline: "روایت‌هایی که دیده می‌شوند",
+    description: "از ویدیوی تبلیغاتی و موشن تا مدیریت شبکه‌های اجتماعی، سئو و کمپین؛ محتوایی می‌سازیم که توجه می‌گیرد و به رشد تبدیل می‌شود.",
+    imageKey: "ai-content",
+    fallbackImage: "/media/content.webp",
     icon: Clapperboard,
     image: "/api/homepage-images/file/services/02-ai-content.jpg",
     services: [
@@ -58,7 +84,14 @@ export const serviceGroups = [
     ]
   },
   {
+    slug: "ai",
     title: "هوش مصنوعی و اتوماسیون",
+    titleEn: "AI & AUTOMATION",
+    tone: "mint" as ServiceTone,
+    tagline: "هوش مصنوعی کاربردی",
+    description: "از چت‌بات و ایجنت‌های پاسخ‌گو تا اتوماسیون فرایندها و ابزارهای اختصاصی AI؛ هوش مصنوعی را به بخشی کاربردی از کسب‌وکار شما تبدیل می‌کنیم.",
+    imageKey: "smart-solutions",
+    fallbackImage: "/media/ai.webp",
     icon: Bot,
     image: "/api/homepage-images/file/services/04-smart-solutions.jpg",
     services: [
@@ -76,6 +109,9 @@ export const services: Service[] = serviceGroups.flatMap((group) =>
   group.services.map((service) => ({
     ...service,
     group: group.title,
+    groupSlug: group.slug,
+    groupTitleEn: group.titleEn,
+    tone: group.tone,
     image: group.image,
     imageAlt: `تصویر مفهومی برای خدمت ${service.title} در Plixo`,
   }))
@@ -84,4 +120,10 @@ export const services: Service[] = serviceGroups.flatMap((group) =>
 export const getServiceBySlug = (slug: string) =>
   services.find((service) => service.slug === slug);
 
-export const getServiceRequestHref = (_title: string) => "https://t.me/plixo_ir";
+export const getServiceGroup = (slug: string) =>
+  serviceGroups.find((group) => group.slug === slug);
+
+export const getServiceGroupByTitle = (title: string) =>
+  serviceGroups.find((group) => group.title === title);
+
+export const getServiceRequestHref = () => "https://t.me/plixo_ir";
